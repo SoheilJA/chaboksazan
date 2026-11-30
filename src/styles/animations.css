@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Animations — keyframes, motion states, reduced motion
+   JS adds .anim-ready to <html> only when motion is allowed; initial hidden
+   states are therefore applied by JS (gsap.set), never by CSS, so content is
+   always visible without JS.
+   ========================================================================== */
+
+html.is-anim {
+  --reveal-hidden: hidden;
+}
+
+/* Architectural line drawing (preloader, diagrams) */
+@keyframes draw-stroke {
+  from { stroke-dashoffset: var(--dash, 1200); }
+  to { stroke-dashoffset: 0; }
+}
+
+/* Preloader safety net: even if JS fails, the curtain lifts by itself */
+@keyframes preloader-failsafe {
+  0%, 86% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-101%); opacity: 1; }
+}
+
+.preloader {
+  animation: preloader-failsafe 3.6s var(--ease-expo) forwards;
+}
+
+@keyframes progress-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Marquee */
+@keyframes marquee-x {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+/* Soft pulse for live/notice dots */
+@keyframes dot-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.72); opacity: 0.55; }
+}
+.dot-pulse { animation: dot-pulse 2.2s ease-in-out infinite; }
+
+/* Slow vertical drift for layered photos */
+@keyframes drift-y {
+  from { transform: translateY(-1.2%); }
+  to { transform: translateY(1.2%); }
+}
+
+/* Clip-path helpers (entrances are JS-driven; these are static states) */
+.clip-arch { clip-path: inset(0 round 999px 999px 18px 18px); }
+.clip-notch { clip-path: polygon(0 0, calc(100% - 2.5rem) 0, 100% 2.5rem, 100% 100%, 0 100%); }
+
+/* Perspective helpers */
+.persp { perspective: 1200px; }
+.persp-origin { transform-style: preserve-3d; }
+
+/* Will-change (use sparingly) */
+.gpu { will-change: transform; }
+
+/* Reduced motion — global hard stop */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001s !important;
+    scroll-behavior: auto !important;
+  }
+  .dot-pulse { animation: none !important; }
+}

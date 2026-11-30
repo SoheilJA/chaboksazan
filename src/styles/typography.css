@@ -1,0 +1,115 @@
+/* ==========================================================================
+   Typography — Persian (Vazirmatn) / English (Manrope), editorial hierarchy
+   ========================================================================== */
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-ui);
+  font-feature-settings: 'ss01' on, 'ss02' on;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+/* Headings inherit the UI family with tighter, display-like spacing */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-ui);
+  text-wrap: balance;
+}
+
+p { text-wrap: pretty; }
+
+/* English micro-labels (editorial kickers) always LTR + Manrope */
+.en-label {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: var(--font-en);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-weight: 600;
+  font-size: 0.66rem;
+  line-height: 1.4;
+}
+
+/* Latin numerals inside Persian text stay readable */
+.ltr-num {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: var(--font-en);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Display statements — intentional Persian line composition */
+.statement {
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+}
+
+.statement em {
+  font-style: normal;
+  font-weight: 300;
+  color: var(--c-brand);
+}
+
+.statement .tone-mute { font-weight: 300; color: var(--c-ink-mute); }
+
+/* Editorial lead paragraph */
+.lead-text {
+  font-size: clamp(1.02rem, 0.95rem + 0.35vw, 1.2rem);
+  line-height: 1.95;
+  color: var(--c-ink-mute);
+}
+
+.on-dark .lead-text { color: rgb(var(--line-light) / 0.72); }
+
+/* Numerals */
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* Big outlined index numerals (architectural section numbering) */
+.index-numeral {
+  font-family: var(--font-en);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 0.9;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(var(--line) / 0.22);
+}
+.on-dark .index-numeral { -webkit-text-stroke: 1.5px rgb(var(--line-light) / 0.22); }
+
+/* Selection */
+::selection {
+  background: var(--c-brand);
+  color: #fff;
+}
+
+/* Scrollbar (desktop) */
+@media (pointer: fine) {
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--c-ivory); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--c-coolgray);
+    border-radius: 8px;
+    border: 2px solid var(--c-ivory);
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--c-ink-faint); }
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid var(--c-brand);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Direction-aware icons (arrows flip in RTL) */
+html[dir='rtl'] .icon-rtl-flip { transform: scaleX(-1); }
+
+/* Split-line typography engine */
+.sl-word { display: inline-block; }
+.sl-line { display: block; overflow: hidden; }
+.sl-line-inner { display: block; will-change: transform; }

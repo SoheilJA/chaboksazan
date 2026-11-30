@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>داشبورد مشتریان | چابک‌سازان آرکا</title>
+<meta name="description" content="پنل مشتریان چابک‌سازان آرکا؛ دسترسی به دوره‌ها، درخواست‌های مشاوره و رزرو فضای کاری.">
+<link rel="canonical" href="https://chaboksazanarka.ir/dashboard">
+<link rel="alternate" hreflang="fa" href="https://chaboksazanarka.ir/dashboard">
+<link rel="alternate" hreflang="x-default" href="https://chaboksazanarka.ir/dashboard">
+<meta name="theme-color" content="#152A40">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="چابک‌سازان آرکا">
+<meta property="og:title" content="داشبورد مشتریان | چابک‌سازان آرکا">
+<meta property="og:description" content="پنل مشتریان چابک‌سازان آرکا؛ دسترسی به دوره‌ها، درخواست‌های مشاوره و رزرو فضای کاری.">
+<meta property="og:url" content="https://chaboksazanarka.ir/dashboard">
+<meta property="og:image" content="https://chaboksazanarka.ir/images/og-default.jpg">
+<meta property="og:locale" content="fa_IR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="96x96" href="/icons/icon-96.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/icons/icon-48.png">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<style>
+#transition-curtain{position:fixed;inset:0;z-index:90;display:flex;pointer-events:none;opacity:0}
+#transition-curtain .tc-strip{flex:1 1 20%;height:100%;transform:scaleY(0)}
+html.csa-cover #transition-curtain{opacity:1}
+html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
+#transition-curtain .tc-label{position:absolute;inset:0;display:grid;place-items:center;opacity:0;font:800 clamp(1.2rem,3.5vw,2rem)/1 var(--font-ui,'sans-serif');color:#FAF9F6;pointer-events:none}
+#site-header{z-index:60}
+.scroll-locked{overflow:clip}
+.mega-open .mega-panel-card{opacity:1}
+</style>
+<script>try{if(sessionStorage.getItem('csa-nav')){document.documentElement.classList.add('csa-cover')}}catch(e){}</script>
+</head>
+<body data-lang="fa" data-page="dashboard" class="">
+<a href="#page-main" class="sr-only focus:not-sr-only focus:fixed focus:z-[130] focus:top-3 focus:start-3 focus:rounded-full focus:bg-navy focus:px-5 focus:py-2.5 focus:text-sm focus:font-bold focus:text-warmwhite">پرش به محتوای اصلی</a>
+<div id="transition-curtain" aria-hidden="true">
+    <div class="tc-strip bg-navy"></div><div class="tc-strip bg-midnight"></div><div class="tc-strip bg-graphite"></div><div class="tc-strip bg-midnight"></div><div class="tc-strip bg-navy"></div>
+    <span class="tc-label" aria-hidden="true"></span>
+  </div>
+
+
+<main id="page-main" class="min-h-screen bg-ivory">
+  <!-- app topbar -->
+  <header class="sticky top-0 z-50 border-b border-ink/10 bg-warmwhite/95 backdrop-blur-md">
+    <div class="shell flex h-16 items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <a href="/" aria-label="چابک‌سازان آرکا" class="text-ink transition-opacity hover:opacity-75"><span class="logo-lockup inline-flex items-center gap-2.5 text-ink">
+    <span class="text-brand"><svg class="arch-mark " width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="currentColor" aria-hidden="true">
+  <path d="M12 42V23a12 12 0 0 1 24 0v19" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M19 42V24a5 5 0 0 1 10 0v18" stroke-width="1.728" stroke-linecap="round" opacity=".55"/>
+  <path d="M6 42h36" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="24" cy="5.6" r="2.4" fill="currentColor" stroke="none"/>
+</svg></span>
+    <span class="flex flex-col leading-none">
+      <span class="text-[1.02rem] font-extrabold tracking-tight">چابک‌سازان آرکا</span>
+    </span>
+  </span></a>
+        <span class="status-badge status-wait"><svg class="ui-icon " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 13.8 9l5.7 1.8-5.7 1.8L12 18.5l-1.8-5.9L4.5 10.8 10.2 9z"/></svg>حالت نمایشی</span>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <a href="/" class="btn-ghost btn-sm hidden sm:inline-flex"><svg class="ui-icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7v8.5a1.5 1.5 0 0 1-1.5 1.5H14v-6h-4v6H5.5A1.5 1.5 0 0 1 4 19.5z"/></svg><span>بازگشت به سایت</span></a>
+        <button type="button" class="dash-logout btn-outline btn-sm hidden"><svg class="ui-icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 8V5.5a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 5.5v13A1.5 1.5 0 0 0 6 20h7a1.5 1.5 0 0 0 1.5-1.5V16M9.5 12h11m0 0-3.5-3.5m3.5 3.5L17 15.5"/></svg><span>خروج از حساب</span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- LOGIN VIEW -->
+  <section class="login-view relative grid min-h-[calc(100vh-4rem)] place-items-center overflow-hidden px-5 py-16">
+    <div class="absolute inset-0 bg-grid opacity-60"></div>
+    <div class="pointer-events-none absolute -top-24 -start-24 h-96 w-96 rounded-full bg-brand/5 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-32 -end-16 text-brand/10"><svg class="arch-mark " width="280" height="280" viewBox="0 0 48 48" fill="none" stroke="currentColor" aria-hidden="true">
+  <path d="M12 42V23a12 12 0 0 1 24 0v19" stroke-width="0.9" stroke-linecap="round"/>
+  <path d="M19 42V24a5 5 0 0 1 10 0v18" stroke-width="0.648" stroke-linecap="round" opacity=".55"/>
+  <path d="M6 42h36" stroke-width="0.9" stroke-linecap="round"/>
+  <circle cx="24" cy="5.6" r="2.4" fill="currentColor" stroke="none"/>
+</svg></div>
+    <div class="relative w-full max-w-md" data-reveal="up">
+      <div class="card p-8 md:p-10">
+        <span class="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-navy text-warmwhite"><svg class="arch-mark text-brand-tint" width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" aria-hidden="true">
+  <path d="M12 42V23a12 12 0 0 1 24 0v19" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M19 42V24a5 5 0 0 1 10 0v18" stroke-width="1.728" stroke-linecap="round" opacity=".55"/>
+  <path d="M6 42h36" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="24" cy="5.6" r="2.4" fill="currentColor" stroke="none"/>
+</svg></span>
+        <h1 class="mt-6 text-center text-[1.35rem] font-extrabold text-ink">ورود به حساب کاربری</h1>
+        <p class="mx-auto mt-3 max-w-xs text-center text-[0.84rem] leading-relaxed text-inkmute">به ناحیه مشتریان چابک‌سازان آرکا خوش آمدید. برای دسترسی به دوره‌ها، درخواست‌ها و رزروهای خود وارد شوید.</p>
+        <form class="mt-8 space-y-4" id="dash-login-form">
+          <div class="field" data-field>
+            <label class="field-label" for="dl-id">ایمیل یا شماره موبایل <span class="text-brand">*</span></label>
+            <input class="input" id="dl-id" type="text" dir="ltr" autocomplete="username" placeholder="demo@chaboksazanarka.ir">
+            <p class="field-hint" data-hint>این فیلد الزامی است.</p>
+          </div>
+          <div class="field" data-field>
+            <label class="field-label" for="dl-pass">
+              گذرواژه <span class="text-brand">*</span>
+              <button type="button" class="ms-auto text-[0.7rem] font-bold text-brand" onclick="this.closest('form').querySelector('input[type=password]').type='text'">گذرواژه را فراموش کرده‌اید؟</button>
+            </label>
+            <input class="input" id="dl-pass" type="password" dir="ltr" autocomplete="current-password" placeholder="••••••••">
+            <p class="field-hint" data-hint>این فیلد الزامی است.</p>
+          </div>
+          <button type="submit" class="btn-primary w-full">ورود به داشبورد</button>
+          <div class="flex items-center gap-3 py-1"><span class="h-px flex-1 bg-ink/10"></span><span class="text-inkfaint">یا</span><span class="h-px flex-1 bg-ink/10"></span></div>
+          <button type="button" class="btn-brand w-full" data-demo-login><svg class="ui-icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg><span>ورود نمایشی</span></button>
+        </form>
+        <p class="mt-6 rounded-xl bg-brand-soft/60 px-4 py-3 text-center text-[0.72rem] font-semibold leading-relaxed text-brand-deep">این ورید نمایشی است و هیچ حساب واقعی ایجاد یا بررسی نمی‌کند؛ اتصال سامانه احراز هویت در فاز توسعه سرور انجام می‌شود.</p>
+        <p class="mt-5 text-center text-[0.78rem] text-inkmute">حساب کاربری ندارید؟ <a href="tel:+989395389820" class="link-underline">با پشتیبانی تماس بگیرید</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP VIEW -->
+  <div class="app-view hidden" id="dash-app">
+    <div class="shell grid gap-8 py-8 lg:grid-cols-12 lg:py-12">
+      <!-- sidebar -->
+      <aside class="lg:col-span-3">
+        <div class="card-dark on-dark overflow-hidden lg:sticky lg:top-24">
+          <div class="border-b border-warmwhite/10 p-6">
+            <div class="flex items-center gap-3.5">
+              <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand text-[0.95rem] font-black text-white">ک.ن</span>
+              <div class="min-w-0">
+                <p class="truncate text-[0.9rem] font-extrabold text-warmwhite" data-dash-user>کاربر نمونه</p>
+                <p class="truncate text-[0.7rem] text-warmwhite/50">شرکت نمونه پارس</p>
+              </div>
+            </div>
+          </div>
+          <nav class="dash-nav p-3" aria-label="داشبورد مشتریان">
+            <ul class="flex gap-1 overflow-x-auto scrollbar-none lg:flex-col lg:overflow-visible">
+              
+              <li class="shrink-0 lg:shrink">
+                <button type="button" class="dash-nav-btn flex w-full items-center gap-3 rounded-xl px-4 py-3 text-start text-[0.86rem] font-bold transition-all duration-300 bg-brand text-white" data-module="overview" aria-selected="true">
+                  <span class="shrink-0"><svg class="ui-icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span><span class="whitespace-nowrap">نمای کلی</span>
+                </button>
+              </li>
+              <li class="shrink-0 lg:shrink">
+                <button type="button" class="dash-nav-btn flex w-full items-center gap-3 rounded-xl px-4 py-3 text-start text-[0.86rem] font-bold transition-all duration-300 text-warmwhite/60 hover:bg-white/5 hover:text-warmwhite" data-module="academy" aria-selected="false">
+                  <span class="shrink-0"><svg class="ui-icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 8.5 4.7L12 12.9 3.5 8.2z"/><path d="m4 12.5 8 4.5 8-4.5M4 16.5l8 4.5 8-4.5"/></svg></span><span class="whitespace-nowrap">آکادمی من</span>
+                </button>
+              </li>
+              <li class="shrink-0 lg:shrink">
+                <button type="button" class="dash-nav-btn flex w-full items-center gap-3 rounded-xl px-4 py-3 text-start text-[0.86rem] font-bold transition-all duration-300 text-warmwhite/60 hover:bg-white/5 hover:text-warmwhite" data-module="consulting" aria-selected="false">
+                  <span class="shrink-0"><svg class="ui-icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><circle cx="11" cy="11" r="3"/><path d="m18.5 18.5-2.9-2.9"/></svg></span><span class="whitespace-nowrap">مشاوره‌ها</span>
+                </button>
+              </li>
+              <li class="shrink-0 lg:shrink">
+                <button type="button" class="dash-nav-btn flex w-full items-center gap-3 rounded-xl px-4 py-3 text-start text-[0.86rem] font-bold transition-all duration-300 text-warmwhite/60 hover:bg-white/5 hover:text-warmwhite" data-module="coworking" aria-selected="false">
+                  <span class="shrink-0"><svg class="ui-icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7v8.5a1.5 1.5 0 0 1-1.5 1.5H14v-6h-4v6H5.5A1.5 1.5 0 0 1 4 19.5z"/></svg></span><span class="whitespace-nowrap">فضای کاری</span>
+                </button>
+              </li>
+              <li class="shrink-0 lg:shrink">
+                <button type="button" class="dash-nav-btn flex w-full items-center gap-3 rounded-xl px-4 py-3 text-start text-[0.86rem] font-bold transition-all duration-300 text-warmwhite/60 hover:bg-white/5 hover:text-warmwhite" data-module="profile" aria-selected="false">
+                  <span class="shrink-0"><svg class="ui-icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.4 3.4-5.2 7-5.2s6.2 1.8 7 5.2"/></svg></span><span class="whitespace-nowrap">پروفایل</span>
+                </button>
+              </li>
+            </ul>
+          </nav>
+          <div class="border-t border-warmwhite/10 p-3">
+            <button type="button" class="dash-logout flex w-full items-center gap-3 rounded-xl px-4 py-3 text-[0.86rem] font-bold text-warmwhite/60 transition-all hover:bg-white/5 hover:text-warmwhite">
+              <span><svg class="ui-icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 8V5.5a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 5.5v13A1.5 1.5 0 0 0 6 20h7a1.5 1.5 0 0 0 1.5-1.5V16M9.5 12h11m0 0-3.5-3.5m3.5 3.5L17 15.5"/></svg></span><span>خروج از حساب</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- content -->
+      <div class="lg:col-span-9">
+        <!-- welcome -->
+        <div class="card relative mb-6 overflow-hidden p-7 md:p-8" data-reveal="up">
+          <div class="absolute inset-0 bg-grid opacity-50"></div>
+          <div class="relative flex flex-wrap items-center justify-between gap-5">
+            <div>
+              <p class="text-brand">داشبورد مشتریان</p>
+              <h1 class="mt-2 text-[1.3rem] font-extrabold text-ink">سلام، خوش آمدید، <span data-dash-user>کاربر نمونه</span></h1>
+              <p class="mt-2 max-w-xl text-[0.82rem] leading-relaxed text-inkmute">این یک پیش‌نمایش از تجربه مشتریان آرکا است؛ همه داده‌های این صفحه نمونه‌اند و با اتصال سرور، با اطلاعات واقعی شما جایگزین می‌شوند.</p>
+            </div>
+            <span class="status-badge status-wait"><svg class="ui-icon " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 13.8 9l5.7 1.8-5.7 1.8L12 18.5l-1.8-5.9L4.5 10.8 10.2 9z"/></svg>حالت نمایشی</span>
+          </div>
+        </div>
+
+        <!-- module: OVERVIEW -->
+        <section class="dash-module" data-module-panel="overview">
+          <div class="grid gap-5 sm:grid-cols-3" data-reveal-group>
+            <div class="card p-6">
+              <div class="flex items-center justify-between"><span class="grid h-11 w-11 place-items-center rounded-2xl bg-brand-soft text-brand"><svg class="ui-icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 8.5 4.7L12 12.9 3.5 8.2z"/><path d="m4 12.5 8 4.5 8-4.5M4 16.5l8 4.5 8-4.5"/></svg></span><span class="status-badge status-wait">در حال گذراندن</span></div>
+              <p class="mt-4 text-[2rem] font-black text-ink" data-counter="2">2</p>
+              <p class="mt-1 text-[0.74rem] font-bold text-inkfaint">دوره‌های من</p>
+            </div>
+            <div class="card p-6">
+              <div class="flex items-center justify-between"><span class="grid h-11 w-11 place-items-center rounded-2xl bg-brand-soft text-brand"><svg class="ui-icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><circle cx="11" cy="11" r="3"/><path d="m18.5 18.5-2.9-2.9"/></svg></span><span class="status-badge status-info">هماهنگ‌شده</span></div>
+              <p class="mt-4 text-[2rem] font-black text-ink" data-counter="3">3</p>
+              <p class="mt-1 text-[0.74rem] font-bold text-inkfaint">درخواست‌های مشاوره</p>
+            </div>
+            <div class="card p-6">
+              <div class="flex items-center justify-between"><span class="grid h-11 w-11 place-items-center rounded-2xl bg-brand-soft text-brand"><svg class="ui-icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7v8.5a1.5 1.5 0 0 1-1.5 1.5H14v-6h-4v6H5.5A1.5 1.5 0 0 1 4 19.5z"/></svg></span><span class="status-badge status-ok">تأییدشده</span></div>
+              <p class="mt-4 text-[2rem] font-black text-ink" data-counter="2">2</p>
+              <p class="mt-1 text-[0.74rem] font-bold text-inkfaint">رزروهای فضای کاری</p>
+            </div>
+          </div>
+
+          <div class="mt-5 grid gap-5 lg:grid-cols-2">
+            <!-- notifications -->
+            <div class="card p-6" data-reveal="up">
+              <div class="flex items-center justify-between">
+                <h2 class="text-[0.95rem] font-extrabold text-ink">اعلان‌های مهم</h2>
+                <span class="text-brand">دریافتی</span>
+              </div>
+              <ul class="mt-4 space-y-3">
+                
+                <li class="flex gap-3.5 rounded-xl border border-ink/8 bg-ivory/60 p-4">
+                  <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-navy text-warmwhite"><svg class="ui-icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><circle cx="11" cy="11" r="3"/><path d="m18.5 18.5-2.9-2.9"/></svg></span>
+                  <div>
+                    <p class="text-[0.84rem] font-extrabold text-ink">جلسهٔ مشاورهٔ شما هماهنگ شد</p>
+                    <p class="mt-1 text-[0.76rem] leading-relaxed text-inkmute">جلسهٔ شناخت و ارزیابی برای هفتهٔ آینده هماهنگ شد؛ جزئیات از طریق تماس اعلام می‌شود.</p>
+                    <p class="mt-1.5 text-[0.68rem] font-bold text-inkfaint">امروز</p>
+                  </div>
+                </li>
+                <li class="flex gap-3.5 rounded-xl border border-ink/8 bg-ivory/60 p-4">
+                  <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-navy text-warmwhite"><svg class="ui-icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 8.5 4.7L12 12.9 3.5 8.2z"/><path d="m4 12.5 8 4.5 8-4.5M4 16.5l8 4.5 8-4.5"/></svg></span>
+                  <div>
+                    <p class="text-[0.84rem] font-extrabold text-ink">درس تازه در دورهٔ حسابداری</p>
+                    <p class="mt-1 text-[0.76rem] leading-relaxed text-inkmute">فصل «صورت‌های مالی» به دورهٔ شما اضافه شد.</p>
+                    <p class="mt-1.5 text-[0.68rem] font-bold text-inkfaint">۲ روز پیش</p>
+                  </div>
+                </li>
+                <li class="flex gap-3.5 rounded-xl border border-ink/8 bg-ivory/60 p-4">
+                  <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-navy text-warmwhite"><svg class="ui-icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7v8.5a1.5 1.5 0 0 1-1.5 1.5H14v-6h-4v6H5.5A1.5 1.5 0 0 1 4 19.5z"/></svg></span>
+                  <div>
+                    <p class="text-[0.84rem] font-extrabold text-ink">استعلام رزرو فضای کاری ثبت شد</p>
+                    <p class="mt-1 text-[0.76rem] leading-relaxed text-inkmute">درخواست بازدید شما ثبت شد و به‌زودی برای هماهنگی با شما تماس می‌گیریم.</p>
+                    <p class="mt-1.5 text-[0.68rem] font-bold text-inkfaint">۴ روز پیش</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <!-- activity + quick -->
+            <div class="space-y-5">
+              <div class="card p-6" data-reveal="up">
+                <h2 class="text-[0.95rem] font-extrabold text-ink">فعالیت‌های اخیر</h2>
+                <ul class="mt-4 space-y-3">
+                  
+                  <li class="flex items-center gap-3 text-[0.8rem] text-inkmute">
+                    <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-brand"></span>
+                    <span class="flex-1">درس «تراز آزمایشی» را به پایان رساندید</span>
+                    <span class="text-[0.68rem] font-bold text-inkfaint">۳ روز پیش</span>
+                  </li>
+                  <li class="flex items-center gap-3 text-[0.8rem] text-inkmute">
+                    <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-brand"></span>
+                    <span class="flex-1">استعلام رزرو اتاق جلسات ثبت شد</span>
+                    <span class="text-[0.68rem] font-bold text-inkfaint">۵ روز پیش</span>
+                  </li>
+                  <li class="flex items-center gap-3 text-[0.8rem] text-inkmute">
+                    <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-brand"></span>
+                    <span class="flex-1">ویدئوی «روایت رشد» را ذخیره کردید</span>
+                    <span class="text-[0.68rem] font-bold text-inkfaint">۱ هفته پیش</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="card p-6" data-reveal="up">
+                <h2 class="text-[0.95rem] font-extrabold text-ink">دسترسی سریع</h2>
+                <div class="mt-4 flex flex-wrap gap-2.5">
+                  <button type="button" class="btn-primary btn-sm" data-module-jump="academy"><svg class="ui-icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>ادامه یادگیری</button>
+                  <a href="/academy/videos" class="btn-outline btn-sm">سینما تجربه</a>
+                  <a href="tel:+989395389820" class="btn-ghost btn-sm">تماس با ما</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- module: ACADEMY -->
+        <section class="dash-module hidden" data-module-panel="academy">
+          
+          <div class="card mb-5 overflow-hidden" data-reveal="up">
+            <div class="grid gap-0 md:grid-cols-12">
+              <div class="p-6 md:col-span-7 md:p-7">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="status-badge status-wait">در حال گذراندن</span>
+                  <span class="text-[0.7rem] font-bold text-inkfaint">آخرین فعالیت: ۳ روز پیش</span>
+                </div>
+                <h2 class="mt-3 text-[1.05rem] font-extrabold text-ink">دوره حسابداری کاربردی برای کسب‌وکارها</h2>
+                <p class="mt-1 text-[0.76rem] text-inkfaint">درس 12 / 20</p>
+                <p class="mt-4 text-[0.8rem] font-semibold text-inkmute">فصل ۱۳: مباحث مقدماتی موجودی کالا</p>
+                <div class="mt-5 flex flex-wrap gap-3">
+                  <a href="/academy/courses/applied-accounting" class="btn-primary btn-sm"><svg class="ui-icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>ادامه یادگیری</a>
+                </div>
+              </div>
+              <div class="border-t border-ink/10 bg-ivory/60 p-6 md:col-span-5 md:border-t-0 md:border-s md:p-7">
+                <p class="text-inkfaint">پیشرفت یادگیری</p>
+                <div class="mt-5 flex items-end justify-between">
+                  <span class="text-[2.4rem] font-black leading-none text-navy"><span data-progress-num>۶۲</span><span class="text-[1rem]">٪</span></span>
+                  <span class="text-[0.72rem] font-bold text-inkfaint">12/20 درس</span>
+                </div>
+                <div class="mt-3 h-2.5 overflow-hidden rounded-full bg-stone">
+                  <div class="h-full rounded-full bg-brand transition-[width] duration-1000 ease-out-expo" data-progress-bar data-progress="62" style="width:0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card mb-5 overflow-hidden" data-reveal="up">
+            <div class="grid gap-0 md:grid-cols-12">
+              <div class="p-6 md:col-span-7 md:p-7">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="status-badge status-off">شروع‌نشده</span>
+                  <span class="text-[0.7rem] font-bold text-inkfaint">آخرین فعالیت: —</span>
+                </div>
+                <h2 class="mt-3 text-[1.05rem] font-extrabold text-ink">دوره مدیریت و سرپرستی فروش</h2>
+                <p class="mt-1 text-[0.76rem] text-inkfaint">درس 0 / —</p>
+                <p class="mt-4 text-[0.8rem] font-semibold text-inkmute">در انتظار شروع دوره</p>
+                <div class="mt-5 flex flex-wrap gap-3">
+                  <a href="/academy/courses/sales-management-supervision" class="btn-primary btn-sm"><svg class="ui-icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>ادامه یادگیری</a>
+                </div>
+              </div>
+              <div class="border-t border-ink/10 bg-ivory/60 p-6 md:col-span-5 md:border-t-0 md:border-s md:p-7">
+                <p class="text-inkfaint">پیشرفت یادگیری</p>
+                <div class="mt-5 flex items-end justify-between">
+                  <span class="text-[2.4rem] font-black leading-none text-navy"><span data-progress-num>۰</span><span class="text-[1rem]">٪</span></span>
+                  <span class="text-[0.72rem] font-bold text-inkfaint">0/— درس</span>
+                </div>
+                <div class="mt-3 h-2.5 overflow-hidden rounded-full bg-stone">
+                  <div class="h-full rounded-full bg-brand transition-[width] duration-1000 ease-out-expo" data-progress-bar data-progress="0" style="width:0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card p-6" data-reveal="up">
+            <h2 class="text-[0.95rem] font-extrabold text-ink">ویدئوهای ذخیره‌شده</h2>
+            <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+              
+              <li><a href="/academy/videos" class="flex items-center gap-3 rounded-xl border border-ink/10 p-3.5 transition-colors hover:border-brand">
+                <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-soft text-brand"><svg class="ui-icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10a1 1 0 0 1 1 1V21l-6-4-6 4V4.5a1 1 0 0 1 1-1Z"/></svg></span>
+                <span class="line-clamp-1 text-[0.82rem] font-bold text-inkmute">کنترل مطالبات؛ ستون فقرات سلامت مالی</span>
+              </a></li>
+              <li><a href="/academy/videos" class="flex items-center gap-3 rounded-xl border border-ink/10 p-3.5 transition-colors hover:border-brand">
+                <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-soft text-brand"><svg class="ui-icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10a1 1 0 0 1 1 1V21l-6-4-6 4V4.5a1 1 0 0 1 1-1Z"/></svg></span>
+                <span class="line-clamp-1 text-[0.82rem] font-bold text-inkmute">روایت رشد</span>
+              </a></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- module: CONSULTING -->
+        <section class="dash-module hidden" data-module-panel="consulting">
+          <div class="card overflow-hidden" data-reveal="up">
+            <div class="overflow-x-auto">
+              <table class="table-shell min-w-[38rem]">
+                <thead><tr>
+                  <th>شماره درخواست</th><th>موضوع</th><th>تاریخ</th><th>زمان جلسه</th><th>وضعیت</th>
+                </tr></thead>
+                <tbody>
+                  
+                  <tr>
+                    <td class="ltr-num font-bold text-ink" dir="ltr">CSA-1404-0812</td>
+                    <td class="font-bold text-ink">طراحی ساختار سازمانی</td>
+                    <td>۱۲ آبان ۱۴۰۴</td>
+                    <td>شنبه ۲ آبان، ساعت ۱۷ — آنلاین</td>
+                    <td><span class="status-badge status-info">undefined</span></td>
+                  </tr>
+                  <tr>
+                    <td class="ltr-num font-bold text-ink" dir="ltr">CSA-1404-0751</td>
+                    <td class="font-bold text-ink">بهبود فرایند فروش</td>
+                    <td>۲ مهر ۱۴۰۴</td>
+                    <td>۱۴ مهر، ساعت ۱۸ — حضوری</td>
+                    <td><span class="status-badge status-ok">undefined</span></td>
+                  </tr>
+                  <tr>
+                    <td class="ltr-num font-bold text-ink" dir="ltr">CSA-1404-0803</td>
+                    <td class="font-bold text-ink">مشاورهٔ نخست — شناخت و ارزیابی</td>
+                    <td>۸ آبان ۱۴۰۴</td>
+                    <td>در انتظار هماهنگی</td>
+                    <td><span class="status-badge status-wait">undefined</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card mt-5 p-6" data-reveal="up">
+            <h2 class="text-[0.95rem] font-extrabold text-ink">مدارک مرتبط</h2>
+            <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+              
+              <li class="flex items-center justify-between gap-3 rounded-xl border border-ink/10 p-4">
+                <span class="flex items-center gap-3">
+                  <span class="grid h-9 w-9 place-items-center rounded-full bg-brand-soft text-brand"><svg class="ui-icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4V20.5H7z"/><path d="M14 3.5V8h4M10 12.5h5M10 16h5"/></svg></span>
+                  <span><span class="block text-[0.82rem] font-bold text-ink">چک‌لیست آماده‌سازی جلسهٔ شناخت</span><span class="text-[0.68rem] text-inkfaint">PDF · ۲ صفحه</span></span>
+                </span>
+                <button type="button" class="text-inkfaint transition-colors hover:text-brand" aria-label="undefined" title="undefined"><svg class="ui-icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M4.5 19.5h15"/></svg></button>
+              </li>
+              <li class="flex items-center justify-between gap-3 rounded-xl border border-ink/10 p-4">
+                <span class="flex items-center gap-3">
+                  <span class="grid h-9 w-9 place-items-center rounded-full bg-brand-soft text-brand"><svg class="ui-icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4V20.5H7z"/><path d="M14 3.5V8h4M10 12.5h5M10 16h5"/></svg></span>
+                  <span><span class="block text-[0.82rem] font-bold text-ink">خلاصهٔ جلسهٔ ۱۴ مهر</span><span class="text-[0.68rem] text-inkfaint">PDF · ۱ صفحه</span></span>
+                </span>
+                <button type="button" class="text-inkfaint transition-colors hover:text-brand" aria-label="undefined" title="undefined"><svg class="ui-icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M4.5 19.5h15"/></svg></button>
+              </li>
+            </ul>
+            <p class="mt-4 text-[0.7rem] text-inkfaint">نسخه نمایشی — داده‌های نمونه</p>
+          </div>
+        </section>
+
+        <!-- module: COWORKING -->
+        <section class="dash-module hidden" data-module-panel="coworking">
+          <div class="grid gap-5 sm:grid-cols-2">
+            
+            <div class="card p-6" data-reveal="up">
+              <div class="flex items-start justify-between">
+                <span class="grid h-11 w-11 place-items-center rounded-2xl bg-navy text-warmwhite"><svg class="ui-icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7v8.5a1.5 1.5 0 0 1-1.5 1.5H14v-6h-4v6H5.5A1.5 1.5 0 0 1 4 19.5z"/></svg></span>
+                <span class="status-badge status-ok">undefined</span>
+              </div>
+              <h2 class="mt-4 text-[1.02rem] font-extrabold text-ink">اتاق جلسات</h2>
+              <dl class="mt-4 space-y-2 text-[0.8rem]">
+                <div class="flex justify-between"><dt class="text-inkfaint">تاریخ موردنظر</dt><dd class="font-bold text-ink">۲۰ آبان ۱۴۰۴</dd></div>
+                <div class="flex justify-between"><dt class="text-inkfaint">تعداد افراد</dt><dd class="font-bold text-ink">6</dd></div>
+                <div class="flex justify-between"><dt class="text-inkfaint">کد استعلام</dt><dd class="ltr-num font-bold text-ink" dir="ltr">CWR-1404-115</dd></div>
+              </dl>
+              <p class="mt-4 rounded-lg bg-ivory px-3.5 py-2.5 text-[0.74rem] font-semibold text-inkmute">جلسهٔ ماهانهٔ تیم</p>
+            </div>
+            <div class="card p-6" data-reveal="up">
+              <div class="flex items-start justify-between">
+                <span class="grid h-11 w-11 place-items-center rounded-2xl bg-navy text-warmwhite"><svg class="ui-icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7v8.5a1.5 1.5 0 0 1-1.5 1.5H14v-6h-4v6H5.5A1.5 1.5 0 0 1 4 19.5z"/></svg></span>
+                <span class="status-badge status-wait">undefined</span>
+              </div>
+              <h2 class="mt-4 text-[1.02rem] font-extrabold text-ink">میز اشتراکی — روزانه</h2>
+              <dl class="mt-4 space-y-2 text-[0.8rem]">
+                <div class="flex justify-between"><dt class="text-inkfaint">تاریخ موردنظر</dt><dd class="font-bold text-ink">۲۸ آبان ۱۴۰۴</dd></div>
+                <div class="flex justify-between"><dt class="text-inkfaint">تعداد افراد</dt><dd class="font-bold text-ink">2</dd></div>
+                <div class="flex justify-between"><dt class="text-inkfaint">کد استعلام</dt><dd class="ltr-num font-bold text-ink" dir="ltr">CWR-1404-089</dd></div>
+              </dl>
+              <p class="mt-4 rounded-lg bg-ivory px-3.5 py-2.5 text-[0.74rem] font-semibold text-inkmute">در انتظار تماس هماهنگی</p>
+            </div>
+          </div>
+          <a href="/coworking#reservation" class="btn-primary btn-sm mt-6" data-reveal="up"><svg class="ui-icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>فضای مناسب کسب‌وکار خود را رزرو کنید</span></a>
+        </section>
+
+        <!-- module: PROFILE -->
+        <section class="dash-module hidden" data-module-panel="profile">
+          <div class="grid gap-5 lg:grid-cols-2">
+            <div class="card p-7" data-reveal="up">
+              <h2 class="text-[0.95rem] font-extrabold text-ink">اطلاعات شخصی</h2>
+              <div class="mt-5 grid gap-4">
+                <div class="field" data-field>
+                  <label class="field-label" for="pf-name">نام و نام خانوادگی</label>
+                  <input class="input" id="pf-name" value="کاربر نمونه">
+                </div>
+                <div class="field" data-field>
+                  <label class="field-label" for="pf-company">نام مجموعه</label>
+                  <input class="input" id="pf-company" value="شرکت نمونه پارس">
+                </div>
+                <div class="field" data-field>
+                  <label class="field-label" for="pf-role">نقش سازمانی</label>
+                  <input class="input" id="pf-role" value="مدیرعامل">
+                </div>
+                <div class="field" data-field>
+                  <label class="field-label" for="pf-city">شهر</label>
+                  <input class="input" id="pf-city" value="مشهد">
+                </div>
+              </div>
+            </div>
+            <div class="space-y-5">
+              <div class="card p-7" data-reveal="up">
+                <h2 class="text-[0.95rem] font-extrabold text-ink">اطلاعات تماس</h2>
+                <div class="mt-5 grid gap-4">
+                  <div class="field" data-field>
+                    <label class="field-label" for="pf-email">ایمیل</label>
+                    <input class="input" id="pf-email" type="email" dir="ltr" value="demo@chaboksazanarka.ir">
+                  </div>
+                  <div class="field" data-field>
+                    <label class="field-label" for="pf-phone">شماره موبایل</label>
+                    <input class="input" id="pf-phone" type="tel" dir="ltr" value="0912 000 0000">
+                  </div>
+                </div>
+              </div>
+              <div class="card p-7" data-reveal="up">
+                <h2 class="text-[0.95rem] font-extrabold text-ink">تنظیمات حساب</h2>
+                <label class="mt-5 flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-ink/10 p-4">
+                  <span class="text-[0.84rem] font-bold text-inkmute">دریافت اعلان‌های ایمیلی</span>
+                  <input type="checkbox" checked class="h-5 w-5 accent-[#1E07A6]">
+                </label>
+                <p class="mt-5 rounded-xl bg-brand-soft/50 px-4 py-3 text-[0.72rem] font-semibold leading-relaxed text-brand-deep">این یک پیش‌نمایش از تجربه مشتریان آرکا است؛ همه داده‌های این صفحه نمونه‌اند و با اتصال سرور، با اطلاعات واقعی شما جایگزین می‌شوند.</p>
+              </div>
+              <button type="button" class="btn-primary w-full" data-profile-save><svg class="ui-icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>ذخیره تغییرات</span></button>
+              <p class="hidden text-center text-[0.76rem] font-bold text-emerald-700" data-profile-saved>ذخیره شد (نمایشی)</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+  </main>
+
+
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","name":"چابک‌سازان آرکا","alternateName":"چابک‌سازان آرکا","url":"https://chaboksazanarka.ir/fa/","logo":"https://chaboksazanarka.ir/logos/arka-logo.png","email":"ali.dorhi@gmail.com","telephone":"+989395389820","address":{"@type":"PostalAddress","addressLocality":"Mashhad","addressRegion":"Razavi Khorasan","addressCountry":"IR"},"sameAs":["https://www.instagram.com/chaboksazanarka"]}]</script>
+<script type="module" src="/src/js/main.js"></script>
+</body>
+</html>

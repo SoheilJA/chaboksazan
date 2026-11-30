@@ -1,0 +1,26 @@
+{
+  "name": "chabok-sazan-arka",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Chabok Sazan Arka — premium corporate digital experience (consulting, academy, coworking)",
+  "scripts": {
+    "pages": "node scripts/build-pages.mjs",
+    "dev": "node scripts/build-pages.mjs && vite",
+    "build": "node scripts/build-pages.mjs && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/manrope": "^5.1.0",
+    "@fontsource/vazirmatn": "^5.1.0",
+    "animejs": "^3.2.2",
+    "gsap": "^3.12.5",
+    "lenis": "^1.1.18"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "vite": "^5.4.11"
+  }
+}

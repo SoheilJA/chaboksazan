@@ -1,0 +1,66 @@
+/* ==========================================================================
+   Chabok Sazan Arka — Design Tokens
+   Warm Light Editorial × Architectural Corporate × Cinematic Digital
+   ========================================================================== */
+
+:root {
+  /* Surfaces — warm neutral light */
+  --c-warmwhite: #FAF9F6;
+  --c-ivory: #F3F1EC;
+  --c-stone: #E9E7E1;
+  --c-mist: #DCE1E5;
+  --c-coolgray: #D1D6DC;
+  --c-bluegray: #C9D3DC;
+
+  /* Dark contrast surfaces */
+  --c-navy: #152A40;
+  --c-graphite: #202B36;
+  --c-midnight: #101D2A;
+  --c-abyss: #0A1420;
+
+  /* Brand — extracted from the Chabok Sazan Arka logo */
+  --c-brand: #1E07A6;
+  --c-brand-hover: #3A24C4;
+  --c-brand-deep: #14058F;
+  --c-brand-night: #060B41;
+  --c-brand-soft: #EEEBFB;
+  --c-brand-tint: #DDD6F7;
+
+  /* Ink */
+  --c-ink: #101D2A;
+  --c-ink-mute: #42526A;
+  --c-ink-faint: #6B7A8C;
+
+  /* Hairlines */
+  --line: 16 29 42;            /* rgb of midnight */
+  --line-light: 250 249 246;   /* rgb of warmwhite */
+
+  /* Typography */
+  --font-ui: 'Vazirmatn', 'Manrope', sans-serif;
+  --font-en: 'Manrope', 'Vazirmatn', sans-serif;
+
+  /* Motion */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  --dur-fast: 220ms;
+  --dur-med: 480ms;
+  --dur-slow: 880ms;
+
+  /* Layout */
+  --shell-max: 82.5rem;
+  --shell-pad: clamp(1.15rem, 0.6rem + 2.6vw, 4rem);
+  --header-h: 5rem;
+
+  /* Z-scale */
+  --z-header: 60;
+  --z-megamenu: 70;
+  --z-mobile-nav: 80;
+  --z-transition: 90;
+  --z-preloader: 100;
+  --z-cursor: 110;
+  --z-toast: 120;
+}
+
+html[lang='en'] {
+  --font-ui: 'Manrope', 'Vazirmatn', sans-serif;
+}
