@@ -74,4 +74,32 @@ All content lives in `src/js/data/` (bilingual `{ fa: …, en: … }` objects), 
 
 ## Deployment notes
 
-`dist/` is fully static. For clean URLs (`/fa/consulting`), configure your host to try `.html`/`/index.html` (nginx `try_files $uri $uri/ $uri.html`), and serve `404.html` for unknown paths. Update `siteOrigin` in `src/js/data/routes.js` to the real domain before launch.
+The site deploys to Cloudflare Workers using Static Assets. `wrangler.jsonc` serves the production output in `dist/`, resolves clean URLs such as `/consulting`, removes trailing slashes, and serves the custom `404.html` with a 404 status for unknown paths.
+
+After pushing to GitHub, create a Worker in Cloudflare and connect this repository with these build settings:
+
+| Setting | Value |
+| --- | --- |
+| Worker name | `chabok-sazan-arka` (must match `wrangler.jsonc`) |
+| Production branch | `main` |
+| Root directory | Repository root (`.`) |
+| Build command | `npm run build` |
+| Deploy command | `npm run deploy` |
+
+Cloudflare installs the dependencies automatically. `.node-version` selects Node.js 24.22.0, `packageManager` in `package.json` selects npm 11.19.1, and `package-lock.json` locks the dependencies, including Wrangler. The assets directory is defined in `wrangler.jsonc`; no separate output-directory setting is needed.
+
+To validate the build and deployment configuration locally without publishing:
+
+```bash
+npm ci
+npm run build
+npm run deploy -- --dry-run
+```
+
+To check the site locally with the Workers runtime after building:
+
+```bash
+npx wrangler dev --local
+```
+
+Update `siteOrigin` in `src/js/data/routes.js` if the final public domain differs from the configured domain; it controls canonical URLs, the sitemap, and robots.txt. Connect a custom domain through the Worker's domain settings when ready.
