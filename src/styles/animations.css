@@ -9,21 +9,35 @@ html.is-anim {
   --reveal-hidden: hidden;
 }
 
-/* Architectural line drawing (preloader, diagrams) */
+/* Draw the header mark, then dissolve into the page. */
 @keyframes draw-stroke {
   from { stroke-dashoffset: var(--dash, 1200); }
   to { stroke-dashoffset: 0; }
 }
 
-/* Preloader safety net: even if JS fails, the curtain lifts by itself */
-@keyframes preloader-failsafe {
-  0%, 86% { transform: translateY(0); opacity: 1; }
-  100% { transform: translateY(-101%); opacity: 1; }
+@keyframes intro-rise {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-.preloader {
-  animation: preloader-failsafe 3.6s var(--ease-expo) forwards;
+@keyframes intro-exit {
+  to { opacity: 0; visibility: hidden; }
 }
+
+#preloader {
+  animation: intro-exit 340ms 860ms ease-in-out forwards;
+}
+
+#preloader path {
+  --dash: 80;
+  stroke-dasharray: var(--dash);
+  animation: draw-stroke 550ms cubic-bezier(.45, 0, .15, 1) both;
+}
+
+#preloader path:nth-child(2) { animation-delay: 80ms; }
+#preloader path:nth-child(3) { animation-delay: 140ms; }
+#preloader circle { animation: intro-rise 300ms 300ms ease-out both; }
+#preloader span { animation: intro-rise 380ms 270ms ease-out both; }
 
 @keyframes progress-fill {
   from { transform: scaleX(0); }

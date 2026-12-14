@@ -217,7 +217,7 @@ export function render({ T, lang }) {
         ${sectionHead({ kicker: H.academyKicker, index: '004', title: H.academyTitle, lead: H.academyText })}
         <a href="${urlFor('courses', lang)}" class="btn-primary" data-curtain-label="${H.featuredEduCta}">${H.featuredEduCta}<span class="btn-arrow">${icon('arrow', { size: 15, flip: true })}</span></a>
       </div>
-      <div class="mt-12 grid gap-5 lg:grid-cols-3" data-reveal-group>
+      <div class="mt-8 grid gap-5 md:grid-cols-3">
         ${courses.slice(0, 3).map((c) => `
         <a href="${urlFor('course', lang, c.slug)}" class="card group flex flex-col overflow-hidden transition-all duration-500 ease-out-expo hover:-translate-y-1.5 hover:shadow-card-lg" data-curtain-label="${c[lang].title}">
           ${mediaCard(c.image, c[lang].title, { ratio: 'aspect-[16/10]' })}
@@ -232,13 +232,13 @@ export function render({ T, lang }) {
           </div>
         </a>`).join('')}
       </div>
-      <div class="mt-6 flex flex-wrap items-center gap-4 rounded-2xl border border-ink/10 bg-ivory p-6 md:p-7" data-reveal="up">
+      <div class="mt-5 flex flex-col items-start gap-4 rounded-2xl border border-ink/10 bg-ivory p-6 sm:flex-row sm:items-center">
         <figure class="arch-img hidden h-20 w-16 shrink-0 sm:block"><img src="${videos[0].thumb}" alt="${videos[0][lang].title}" loading="lazy"></figure>
         <div class="flex-1">
           <p class="text-[0.95rem] font-extrabold text-ink">${T.videos.heroTitle} — ${videos[0][lang].title}</p>
           <p class="mt-1 text-[0.8rem] text-inkfaint">${videos[0][lang].desc}</p>
         </div>
-        <a href="${urlFor('videos', lang)}" class="btn-outline btn-sm">${icon('play', { size: 13 })}${T.common.watchVideo}</a>
+        <a href="${urlFor('video', lang, videos[0].slug)}" class="btn-outline btn-sm">${icon('play', { size: 13 })}${T.common.watchVideo}</a>
       </div>
     </div>
   </section>
@@ -314,7 +314,7 @@ export function render({ T, lang }) {
   <section class="section bg-warmwhite">
     <div class="shell">
       ${sectionHead({ kicker: H.approachKicker, index: '۰۰۸', title: H.approachTitle, lead: H.approachLead })}
-      <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-reveal-group>
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         ${H.approachItems.map((it, i) => `
         <article class="card group p-7 transition-all duration-500 ease-out-expo hover:-translate-y-1.5 hover:shadow-card-lg">
           <div class="flex items-start justify-between">
@@ -345,12 +345,12 @@ export function render({ T, lang }) {
     <div class="shell">
       <div class="flex flex-wrap items-end justify-between gap-8">
         ${sectionHead({ kicker: H.featuredEduKicker, index: '۰۱۰', title: H.featuredEduTitle, lead: H.featuredEduLead })}
-        <div class="flex gap-3">
+        <div class="flex flex-wrap gap-3">
           <a href="${urlFor('courses', lang)}" class="btn-primary btn-sm">${H.featuredEduCta}</a>
           <a href="${urlFor('videos', lang)}" class="btn-outline btn-sm">${icon('play', { size: 12 })}${T.videos.heroTitle}</a>
         </div>
       </div>
-      <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4" data-reveal-group>
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         ${courses.map((c) => `
         <a href="${urlFor('course', lang, c.slug)}" class="card group overflow-hidden transition-all duration-500 hover:-translate-y-1.5 hover:shadow-card-lg" data-curtain-label="${c[lang].title}">
           ${mediaCard(c.image, c[lang].title, { ratio: 'aspect-[16/11]' })}
@@ -431,25 +431,23 @@ export function render({ T, lang }) {
   <!-- 14 · EXPERIENCE & COLLABORATIONS -->
   <section class="section bg-ivory">
     <div class="shell">
-      <div class="grid gap-12 lg:grid-cols-12">
-        <div class="lg:col-span-5">
-          ${sectionHead({ kicker: H.collabKicker, index: '۰۱۳', title: H.collabTitle, lead: H.collabText })}
-          <div class="mt-8 grid gap-4 sm:grid-cols-2" data-reveal-group>
-            ${H.collabModes.map((m) => `
-            <div class="card p-6">
-              <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-soft text-brand">${icon('users', { size: 17 })}</span>
-              <h3 class="mt-4 text-[0.92rem] font-extrabold text-ink">${m.title}</h3>
-              <p class="mt-2 text-[0.78rem] leading-relaxed text-inkmute">${m.desc}</p>
-            </div>`).join('')}
-          </div>
-        </div>
-        <div class="lg:col-span-7">
-          <div class="card p-7 md:p-9" data-reveal="up">
-            <div class="mt-6 grid grid-cols-3 gap-x-6 gap-y-8 sm:grid-cols-4" data-reveal="fade" data-reveal-delay="150">
-              ${company.partners.slice(0, 12).map((p) => `<img src="${p.logo}" alt="" loading="lazy" class="mx-auto h-11 w-auto max-w-[6.5rem] object-contain opacity-35 grayscale transition-all duration-500 hover:opacity-90 hover:grayscale-0">`).join('')}
-            </div>
-            <p class="mt-7 border-t border-ink/10 pt-5 text-[0.74rem] leading-relaxed text-inkfaint">${H.collabText}</p>
-          </div>
+      <header class="mx-auto max-w-4xl text-center">
+        <p class="kicker-row justify-center"><span class="kicker-rule"></span>${H.collabKicker}<span class="kicker-rule"></span></p>
+        <h2 class="statement mt-5 text-display-lg text-ink">${H.collabTitle}</h2>
+        <p class="lead-text mx-auto mt-4 max-w-2xl">${H.collabText}</p>
+      </header>
+      <div class="mt-10 overflow-hidden rounded-3xl border border-ink/10 shadow-card">
+        <ul class="grid grid-cols-3 gap-px bg-ink/10 sm:grid-cols-4 lg:grid-cols-6">
+          ${company.partners.map((p) => `<li class="grid h-24 place-items-center bg-white p-3 sm:h-32 sm:p-5 lg:h-36">
+            <img src="${p.logo}" alt="${p.name || ''}" loading="lazy" class="h-16 w-full max-w-32 object-contain transition-transform duration-300 hover:scale-110 sm:h-20">
+          </li>`).join('')}
+        </ul>
+        <div class="grid gap-6 bg-navy p-6 text-warmwhite md:grid-cols-2 md:p-9">
+          ${H.collabModes.map((m, i) => `<div class="flex items-start gap-4">
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white/10 text-brand-tint">${icon(i ? 'users' : 'layers', { size: 21 })}</span>
+            <div><h3 class="font-extrabold">${m.title}</h3>
+            <p class="mt-1 text-sm-body text-warmwhite/75">${m.desc}</p></div>
+          </div>`).join('')}
         </div>
       </div>
     </div>
@@ -467,54 +465,7 @@ export function render({ T, lang }) {
     </div>
   </section>
 
-  <!-- 16 · CUSTOMER EXPERIENCE INTRO -->
-  <section class="section bg-warmwhite">
-    <div class="shell grid items-center gap-14 lg:grid-cols-12">
-      <div class="lg:col-span-6">
-        ${sectionHead({ kicker: H.cxKicker, index: '۰۱۵', title: H.cxTitle, lead: H.cxText })}
-        <div class="mt-8 flex flex-wrap items-center gap-4">
-          <a href="${urlFor('dashboard', lang)}" class="btn-primary" data-magnetic="0.2">${H.cxCta}<span class="btn-arrow">${icon('arrow', { size: 15, flip: true })}</span></a>
-          <span class="chip">${icon('spark', { size: 12 })}${H.cxNote}</span>
-        </div>
-      </div>
-      <div class="lg:col-span-6" data-reveal="up" data-reveal-delay="120">
-        <div class="dashboard-mock relative mx-auto max-w-lg">
-          <div class="absolute -inset-6 rounded-[2rem] bg-gradient-to-tr from-brand/15 via-transparent to-brand-soft/40 blur-2xl"></div>
-          <div class="card relative overflow-hidden shadow-card-lg">
-            <div class="flex items-center justify-between border-b border-ink/10 bg-ivory px-5 py-3.5">
-              <div class="flex items-center gap-2">${archMark({ size: 20, cls: 'text-brand' })}<span class="text-[0.8rem] font-extrabold">${T.dashboard.brandLabel}</span><span class="status-badge status-wait">${T.dashboard.demoBadge}</span></div>
-              <span class="w-8 h-8 rounded-full bg-navy"></span>
-            </div>
-            <div class="grid grid-cols-5">
-              <div class="col-span-1 hidden flex-col gap-2.5 border-e border-ink/10 bg-midnight p-3.5 sm:flex">
-                ${['grid', 'layers', 'target', 'grid', 'user'].map((ic, i) => `<span class="grid h-8 w-8 place-items-center rounded-lg ${i === 0 ? 'bg-brand text-white' : 'text-warmwhite/50'}">${icon(ic, { size: 14 })}</span>`).join('')}
-              </div>
-              <div class="col-span-5 p-5 sm:col-span-4">
-                <p class="text-[0.85rem] font-extrabold">${T.dashboard.academyProgress}</p>
-                <div class="mt-4 space-y-4">
-                  ${[[62, courses[3][lang].title], [34, T.videos.heroTitle], [85, T.dashboard.consultingTitle]].map(([pct, label]) => `
-                  <div>
-                    <div class="flex items-center justify-between text-[0.7rem] font-bold"><span class="line-clamp-1">${label}</span><span class="ltr-num text-brand">${faPct(pct)}</span></div>
-                    <div class="mt-1.5 h-2 overflow-hidden rounded-full bg-stone"><div class="h-full rounded-full bg-brand" style="width:${pct}%"></div></div>
-                  </div>`).join('')}
-                </div>
-                <div class="mt-5 flex gap-3">
-                  <span class="status-badge status-info">${T.dashboard.statusScheduled}</span>
-                  <span class="status-badge status-ok">${T.dashboard.statusConfirmed}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
   </main>`
-}
-
-function faPct(v) {
-  const d = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹']
-  return String(v).replace(/\d/g, (x) => d[+x]) + '٪'
 }
 
 /* ------------------------------------------------------------------ */

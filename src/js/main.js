@@ -23,7 +23,7 @@ import { fa } from './data/translations/fa.js'
 import { markMotion, initReveals } from './core/motion.js'
 import { initSmoothScroll, scrollToTarget } from './core/scroll.js'
 import { initTransitions } from './core/transitions.js'
-import { shouldShowPreloader, runPreloader, removePreloader } from './core/preloader.js'
+import { runPreloader } from './core/preloader.js'
 import { initHeader } from './components/header.js'
 import { initFooter } from './components/footer.js'
 import { initForms } from './components/forms.js'
@@ -59,11 +59,7 @@ async function boot() {
   initInteractions()
 
   // Opening moment (first visit only)
-  if (shouldShowPreloader()) {
-    await runPreloader(T)
-  } else {
-    removePreloader()
-  }
+  runPreloader()
 
   // Wait for fonts before splitting lines into masks (metrics matter)
   await Promise.race([
