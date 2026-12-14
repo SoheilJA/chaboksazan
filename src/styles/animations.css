@@ -39,6 +39,44 @@ html.is-anim {
 #preloader circle { animation: intro-rise 300ms 300ms ease-out both; }
 #preloader span { animation: intro-rise 380ms 270ms ease-out both; }
 
+#transition-curtain.is-leaving {
+  pointer-events: auto;
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 220ms ease-out;
+}
+
+.transition-mark {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  direction: ltr;
+}
+
+.transition-mark::before, .transition-mark::after {
+  content: '';
+  width: clamp(3rem, 14vw, 9rem);
+  height: 1px;
+  background: linear-gradient(to right, transparent, currentColor);
+  opacity: .55;
+  transform-origin: right;
+}
+
+.transition-mark::after {
+  background: linear-gradient(to left, transparent, currentColor);
+  transform-origin: left;
+}
+
+.is-leaving .transition-mark::before, .is-leaving .transition-mark::after {
+  animation: progress-fill 240ms ease-out both;
+}
+
+.csa-cover .transition-mark::before, .csa-cover .transition-mark::after {
+  animation: progress-fill 280ms ease-out reverse both;
+}
+
+.transition-mark circle { fill: #b5a6ff; }
+
 @keyframes progress-fill {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }

@@ -1,8 +1,13 @@
-/* ==========================================================================
-   Chabok Sazan Arka — main.css
-   Processed by Tailwind. Plain partials (tokens / typography / animations)
-   are imported from src/js/main.js before this file.
-   ========================================================================== */
+@import '@fontsource/vazirmatn/300.css';
+@import '@fontsource/vazirmatn/400.css';
+@import '@fontsource/vazirmatn/500.css';
+@import '@fontsource/vazirmatn/600.css';
+@import '@fontsource/vazirmatn/700.css';
+@import '@fontsource/vazirmatn/800.css';
+@import '@fontsource/vazirmatn/900.css';
+@import './tokens.css';
+@import './typography.css';
+@import './animations.css';
 
 @layer base, components, utilities;
 
@@ -22,6 +27,8 @@
     overflow-x: clip;
   }
   html.lenis, html.lenis body { height: auto; }
+  html:has(body[data-page="coworking"]) { scroll-behavior: auto; }
+  body[data-page="coworking"] main section[id] { scroll-margin-top: calc(var(--header-h) + 10px); }
   .lenis.lenis-smooth { scroll-behavior: auto !important; }
   .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
   .lenis.lenis-stopped { overflow: clip; }
@@ -218,6 +225,11 @@
   .table-shell tbody tr { @apply transition-colors duration-200 hover:bg-warmwhite; }
 
   /* ---------- Navigation ---------- */
+  .site-header.is-scrolled .header-bar,
+  .site-header.mega-open .header-bar {
+    @apply bg-warmwhite/95 backdrop-blur-md;
+  }
+
   .nav-link {
     @apply relative inline-flex items-center py-2 text-[0.9rem] font-bold text-ink/80 no-underline transition-colors duration-200 hover:text-ink;
   }

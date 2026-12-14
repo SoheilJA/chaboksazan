@@ -518,10 +518,22 @@ export function init({ T, lang }) {
 
   /* Ecosystem diagram (08) */
   const ecoData = {
-    center: { title: 'اکوسیستم آرکا', desc: 'مشاوره، آموزش و فضای کاری سه ضلع یک نظام واحدند. روی هر پیلار بایستید تا پیوندهایش را ببینید.', points: ['مشاوره → ساختار', 'آکادمی → توانمندی', 'فضا → اجرا'] },
-    consulting: { title: 'مشاوره در اکوسیستم', desc: 'مشاوره، موتور تحلیل و طراحی اکوسیستم است: چالش‌های واقعی کسب‌وکارها این‌جا تحلیل و راهکارها طراحی می‌شود.', points: ['تجربه‌های پروژه به دوره‌های آکادمی تبدیل می‌شود', 'مشتریان مشاوره تیم‌هایشان را در فضای کاری گرد می‌آورند', 'بینش‌های مشاوره در دانش‌نامه منتشر می‌شود'] },
-    academy: { title: 'آکادمی در اکوسیستم', desc: 'آکادمی، دانش اکوسیستم را همه‌گیر می‌کند: تجربه‌های مشاوره به دوره، ویدئو و بوت‌کمپ تبدیل می‌شود.', points: ['دوره‌ها و بوت‌کمپ‌ها در فضای کاری آرکا برگزار می‌شود', 'آموزش سازمانی در قالب مشاوره به تیم‌ها منتقل می‌شود', 'محتوای آموزشی در دانش‌نامه تکمیل می‌شود'] },
-    coworking: { title: 'فضای کاری در اکوسیستم', desc: 'فضای کاری، محل اجرای اکوسیستم است: این‌جا تیم‌ها می‌سازند، می‌آموزند و شبکه می‌سازند.', points: ['رویدادهای آموزشی آکادمی این‌جا برگزار می‌شود', 'تیم‌های مشاوره در کنار کسب‌وکارهای در حال رشد کار می‌کنند', 'جامعهٔ فضا، حلقهٔ اتصال اکوسیستم است'] },
+    center: {
+      fa: { type: 'خدمات', title: 'خدمات چابک‌سازان آرکا', desc: 'مشاوره، آموزش و فضای کاری سه خدمت متفاوت‌اند که بسته به نیاز کسب‌وکار می‌توانند جداگانه یا در کنار هم استفاده شوند.', points: ['مشاوره برای حل چالش‌ها', 'آموزش برای تقویت مهارت‌ها', 'فضای کاری برای تمرکز و همکاری'] },
+      en: { type: 'Services', title: 'Chabok Sazan Arka services', desc: 'Consulting, education and coworking are distinct services. Depending on a business’s needs, they can be used separately or together.', points: ['Consulting to address business challenges', 'Education to build skills', 'Coworking for focus and collaboration'] },
+    },
+    consulting: {
+      fa: { type: 'بخش', title: 'مشاوره کسب‌وکار', desc: 'برای شناخت چالش‌های سازمان و طراحی راهکار در حوزه‌هایی مثل ساختار، مدیریت، بازاریابی و فروش.', points: ['بررسی وضعیت و نیازهای کسب‌وکار', 'طراحی راهکار متناسب با مسئله', 'همراهی در اجرای تغییرات'] },
+      en: { type: 'Service', title: 'Business consulting', desc: 'Understand organizational challenges and develop solutions for areas such as structure, management, marketing and sales.', points: ['Review business needs and current conditions', 'Design a solution for the issue', 'Support implementation'] },
+    },
+    academy: {
+      fa: { type: 'بخش', title: 'آکادمی آموزشی', desc: 'برای یادگیری مهارت‌های کاربردی مدیریت، فروش و امور مالی از طریق دوره‌ها، ویدئوها و بوت‌کمپ‌ها.', points: ['دوره‌های آموزشی کاربردی', 'ویدئوهای قابل مشاهده در زمان دلخواه', 'بوت‌کمپ‌ها و کارگاه‌های عملی'] },
+      en: { type: 'Service', title: 'The Academy', desc: 'Build practical management, sales and finance skills through courses, videos and bootcamps.', points: ['Applied courses', 'On-demand video lessons', 'Practical bootcamps and workshops'] },
+    },
+    coworking: {
+      fa: { type: 'بخش', title: 'فضای کاری اشتراکی', desc: 'برای کار روزانه، برگزاری جلسه و شرکت در رویدادهای آموزشی در یک محیط کاری حرفه‌ای.', points: ['فضای کاری آرام و مجهز', 'امکان برگزاری جلسه و رویداد', 'ارتباط با جامعهٔ کسب‌وکار'] },
+      en: { type: 'Service', title: 'Coworking space', desc: 'Work, meet and attend learning events in a professional shared workspace.', points: ['A calm, well-equipped workspace', 'Meeting and event facilities', 'Connections with a business community'] },
+    },
   }
 
   const ecoNodes = document.querySelectorAll('[data-eco-node]')
@@ -536,7 +548,7 @@ export function init({ T, lang }) {
   const renderEcoPanel = (key) => {
     const d = ecoData[key][lang]
     ecoPanel.innerHTML = `
-      <p class="text-brand-tint">${key === 'center' ? 'اکوسیستم' : 'پیلار'}</p>
+      <p class="text-brand-tint">${d.type}</p>
       <h3 class="mt-3 text-[1.25rem] font-extrabold text-warmwhite">${d.title}</h3>
       <p class="mt-3 text-sm-body leading-loose text-warmwhite/70">${d.desc}</p>
       <ul class="mt-5 space-y-2.5">

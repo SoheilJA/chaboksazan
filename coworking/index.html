@@ -20,26 +20,29 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/icons/icon-96.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/icons/icon-48.png">
 <link rel="apple-touch-icon" href="/icons/icon-180.png">
+<link rel="stylesheet" href="/src/styles/main.css">
 <style>
 #preloader{display:none}
 html.csa-intro #preloader{display:grid}
-#transition-curtain{position:fixed;inset:0;z-index:90;display:flex;pointer-events:none;opacity:0}
-#transition-curtain .tc-strip{flex:1 1 20%;height:100%;transform:scaleY(0)}
-html.csa-cover #transition-curtain{opacity:1}
-html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
-#transition-curtain .tc-label{position:absolute;inset:0;display:grid;place-items:center;opacity:0;font:800 clamp(1.2rem,3.5vw,2rem)/1 var(--font-ui,'sans-serif');color:#FAF9F6;pointer-events:none}
+#transition-curtain{position:fixed;inset:0;z-index:90;display:grid;place-items:center;pointer-events:none;visibility:hidden;opacity:0}
+html.csa-cover #transition-curtain{visibility:visible;opacity:1;animation:page-reveal 320ms 60ms ease-in-out forwards}
+@keyframes page-reveal{to{opacity:0;visibility:hidden}}
 #site-header{z-index:60}
 .scroll-locked{overflow:clip}
 .mega-open .mega-panel-card{opacity:1}
 </style>
-<script>try{if(sessionStorage.getItem('csa-nav')){document.documentElement.classList.add('csa-cover')}}catch(e){}</script>
+<script>try{if(sessionStorage.getItem('csa-nav')){sessionStorage.removeItem('csa-nav');if(matchMedia('(prefers-reduced-motion: no-preference)').matches)document.documentElement.classList.add('csa-cover')}}catch(e){}</script>
 <script>try{if(!sessionStorage.getItem('csa-intro') && matchMedia('(prefers-reduced-motion: no-preference)').matches){sessionStorage.setItem('csa-intro','1');document.documentElement.classList.add('csa-intro')}}catch(e){}</script>
 </head>
 <body data-lang="fa" data-page="coworking" class="has-header">
 <a href="#page-main" class="sr-only focus:not-sr-only focus:fixed focus:z-[130] focus:top-3 focus:start-3 focus:rounded-full focus:bg-navy focus:px-5 focus:py-2.5 focus:text-sm focus:font-bold focus:text-warmwhite">پرش به محتوای اصلی</a>
-<div id="transition-curtain" aria-hidden="true">
-    <div class="tc-strip bg-navy"></div><div class="tc-strip bg-midnight"></div><div class="tc-strip bg-graphite"></div><div class="tc-strip bg-midnight"></div><div class="tc-strip bg-navy"></div>
-    <span class="tc-label" aria-hidden="true"></span>
+<div id="transition-curtain" class="bg-midnight text-warmwhite" aria-hidden="true">
+    <div class="transition-mark"><svg class="arch-mark " width="64" height="64" viewBox="0 0 48 48" fill="none" stroke="currentColor" aria-hidden="true">
+  <path d="M12 42V23a12 12 0 0 1 24 0v19" stroke-width="2" stroke-linecap="round"/>
+  <path d="M19 42V24a5 5 0 0 1 10 0v18" stroke-width="1.44" stroke-linecap="round" opacity=".55"/>
+  <path d="M6 42h36" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="24" cy="5.6" r="2.4" fill="currentColor" stroke="none"/>
+</svg></div>
   </div>
 <div id="preloader" class="fixed inset-0 z-[100] place-items-center overflow-hidden bg-ivory" aria-hidden="true">
     <div class="absolute inset-0 bg-grid opacity-40"></div>
@@ -126,7 +129,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
         <div class="absolute inset-0 bg-noise opacity-60 pointer-events-none"></div>
         <!-- pillar intro -->
         <div class="lg:col-span-4" data-mega-anim>
-          <p class="text-brand">پیلار ۰۱</p>
+          <p class="text-brand">بخش ۰۱</p>
           <h3 class="mt-3 text-[1.35rem] font-extrabold text-ink">مشاوره کسب‌وکار</h3>
           <p class="mt-3 text-sm-body text-inkmute">همراهی اجرایی و مشاوره‌ای در بازاریابی، فروش و مدیریت، بر پایه تجربه‌ای بیست‌ساله در صنعت.</p>
           <div class="mt-6"><a href="/consulting" class="btn-primary btn-sm " >
@@ -198,7 +201,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
         <div class="absolute inset-0 bg-noise opacity-60 pointer-events-none"></div>
         <!-- pillar intro -->
         <div class="lg:col-span-4" data-mega-anim>
-          <p class="text-brand">پیلار ۰۲</p>
+          <p class="text-brand">بخش ۰۲</p>
           <h3 class="mt-3 text-[1.35rem] font-extrabold text-ink">آکادمی آموزشی</h3>
           <p class="mt-3 text-sm-body text-inkmute">دوره‌های کاربردی، ویدئوهای آموزشی و بوت‌کمپ‌ها با رویکرد ساده اما عملگرا.</p>
           <div class="mt-6"><a href="/academy" class="btn-primary btn-sm " >
@@ -270,7 +273,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
         <div class="absolute inset-0 bg-noise opacity-60 pointer-events-none"></div>
         <!-- pillar intro -->
         <div class="lg:col-span-4" data-mega-anim>
-          <p class="text-brand">پیلار ۰۳</p>
+          <p class="text-brand">بخش ۰۳</p>
           <h3 class="mt-3 text-[1.35rem] font-extrabold text-ink">فضای کاری اشتراکی</h3>
           <p class="mt-3 text-sm-body text-inkmute">محیطی حرفه‌ای برای تمرکز، ارتباطات کاری و ساختن ایده‌های بزرگ‌تر.</p>
           <div class="mt-6"><a href="/coworking" class="btn-primary btn-sm " >
@@ -336,7 +339,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
       </div>
     </div>
   </div>
-      <div class="mega-backdrop fixed inset-0 -z-10 hidden bg-midnight/25 backdrop-blur-[2px]" data-mega-backdrop></div>
+      <div class="mega-backdrop pointer-events-none fixed inset-0 -z-10 hidden bg-midnight/10" data-mega-backdrop></div>
     </div>
 
     <div id="mobile-nav" class="fixed inset-0 z-80 hidden" role="dialog" aria-modal="true" aria-label="منو">
@@ -456,7 +459,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
         <div class="lg:col-span-7">
           <div class="kicker-row mb-5" data-reveal="up">
             <span class="kicker-rule"></span>
-            <span class="text-[0.78rem] font-bold">پیلار ۰۳ — فضای کاری اشتراکی</span>
+            <span class="text-[0.78rem] font-bold">بخش ۰۳ — فضای کاری اشتراکی</span>
           </div>
           <h1 class="statement text-display-xl text-warmwhite" data-reveal-lines>فضایی برای تمرکز، ارتباط و ساختن ایده‌های بزرگ‌تر.</h1>
           <p class="lead-text mt-6 max-w-xl" data-reveal="up" data-reveal-delay="120">فضای کاری اشتراکی چابک‌سازان آرکا در مشهد؛ محیطی حرفه‌ای برای کار روزمره، جلسات و رویدادهای آموزشی، در همسایگی آکادمی و تیم مشاوره.</p>
@@ -491,7 +494,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
     <h2 class="statement text-display-lg text-ink" data-reveal-lines>سومین ضلع اکوسیستم آرکا</h2>
     <p class="lead-text mt-5">فضای کاری اشتراکی، حلقه اتصال اکوسیستم آرکا است: اینجا مشتریان مشاوره تیم‌هایشان را جمع می‌کنند، یادگیرندگان آکادمی دورهمی می‌سازند و کسب‌وکارهای مستقل، زیر یک سقف حرفه‌ای رشد می‌کنند.</p>
   </header>
-        <ul class="mt-8 grid gap-4 sm:grid-cols-3" data-reveal-group>
+        <ul class="mt-8 grid gap-4 sm:grid-cols-3">
           
           <li class="card p-5">
             <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-soft text-brand"><svg class="ui-icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17.5 9 12l3.5 3.5 8-8"/><path d="M15 7.5h5.5V13"/></svg></span>
@@ -544,7 +547,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
     <h2 class="statement text-display-lg text-ink" data-reveal-lines>کار اشتراکی؛ یعنی اشتراک منابع، نه اشتراک حواس‌پرتی</h2>
     <p class="lead-text mt-5">در فضای اشتراکی آرکا، آنچه تقسیم می‌شود منابع است — اینترنت پرسرعت، تجهیزات اداری، فضای جلسات — و آنچه محفوظ می‌ماند تمرکز شماست.</p>
   </header>
-      <div class="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4" data-reveal-group>
+      <div class="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">
         
         <div class="rounded-2xl border border-ink/10 bg-warmwhite/80 p-6 backdrop-blur-sm">
           <span class="grid h-11 w-11 place-items-center rounded-2xl bg-navy text-warmwhite"><svg class="ui-icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0M5.8 12.4a9 9 0 0 1 12.4 0M9 15.7a4.4 4.4 0 0 1 6 0"/><circle cx="12" cy="19" r="1.1" fill="currentColor" stroke="none"/></svg></span>
@@ -582,68 +585,68 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
     <p class="lead-text mt-5">فضاهای پیشنهادی ما در شش دسته سازمان‌دهی شده‌اند. روی هر دسته بایستید تا توضیح آن را ببینید.</p>
   </header>
       <div class="mt-12 grid gap-8 lg:grid-cols-12">
-        <div class="space-y-3 lg:col-span-5" role="tablist">
+        <div class="min-w-0 space-y-3 lg:col-span-5" role="tablist" aria-label="کدام فضا به کار شما می‌آید؟" aria-orientation="vertical">
           
-          <button type="button" role="tab" data-space-btn="shared-desk" aria-selected="true"
+          <button type="button" role="tab" id="space-tab-shared-desk" aria-controls="space-shared-desk" tabindex="0" data-space-btn="shared-desk" aria-selected="true"
             class="ws-tab group grid w-full grid-cols-[auto_1fr_auto] items-center gap-4 rounded-2xl border p-4 text-start transition-all duration-500 ease-out-expo border-navy bg-navy text-warmwhite shadow-card-lg">
-            <span class="text-brand-tint">01</span>
-            <span>
+            <span class="text-brand group-aria-selected:text-brand-tint">01</span>
+            <span class="min-w-0">
               <span class="block text-[0.98rem] font-extrabold">میز اشتراکی</span>
-              <span class="mt-0.5 block truncate text-[0.72rem] text-warmwhite/60">فریلنسرها، دورکارها، شروع‌کنندگان</span>
+              <span class="mt-0.5 block text-[0.72rem] text-inkfaint group-aria-selected:text-warmwhite/80">فریلنسرها، دورکارها، شروع‌کنندگان</span>
             </span>
-            <span class="grid h-9 w-9 place-items-center rounded-full border border-brand bg-brand text-white transition-all"><svg class="ui-icon icon-rtl-flip " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg></span>
+            <span class="grid h-9 w-9 place-items-center rounded-full border border-ink/15 group-aria-selected:border-brand group-aria-selected:bg-brand group-aria-selected:text-white"><svg class="ui-icon icon-rtl-flip " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg></span>
           </button>
-          <button type="button" role="tab" data-space-btn="dedicated-desk" aria-selected="false"
+          <button type="button" role="tab" id="space-tab-dedicated-desk" aria-controls="space-dedicated-desk" tabindex="-1" data-space-btn="dedicated-desk" aria-selected="false"
             class="ws-tab group grid w-full grid-cols-[auto_1fr_auto] items-center gap-4 rounded-2xl border p-4 text-start transition-all duration-500 ease-out-expo border-ink/10 bg-ivory/60 hover:border-ink/30">
-            <span class="text-brand">02</span>
-            <span>
+            <span class="text-brand group-aria-selected:text-brand-tint">02</span>
+            <span class="min-w-0">
               <span class="block text-[0.98rem] font-extrabold">میز اختصاصی</span>
-              <span class="mt-0.5 block truncate text-[0.72rem] text-inkfaint">کارمندان مستقل، بنیان‌گذاران</span>
+              <span class="mt-0.5 block text-[0.72rem] text-inkfaint group-aria-selected:text-warmwhite/80">کارمندان مستقل، بنیان‌گذاران</span>
             </span>
-            <span class="grid h-9 w-9 place-items-center rounded-full border border-ink/15 text-ink transition-all"><svg class="ui-icon icon-rtl-flip " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg></span>
+            <span class="grid h-9 w-9 place-items-center rounded-full border border-ink/15 group-aria-selected:border-brand group-aria-selected:bg-brand group-aria-selected:text-white"><svg class="ui-icon icon-rtl-flip " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg></span>
           </button>
-          <button type="button" role="tab" data-space-btn="meeting-room" aria-selected="false"
+          <button type="button" role="tab" id="space-tab-meeting-room" aria-controls="space-meeting-room" tabindex="-1" data-space-btn="meeting-room" aria-selected="false"
             class="ws-tab group grid w-full grid-cols-[auto_1fr_auto] items-center gap-4 rounded-2xl border p-4 text-start transition-all duration-500 ease-out-expo border-ink/10 bg-ivory/60 hover:border-ink/30">
-            <span class="text-brand">03</span>
-            <span>
+            <span class="text-brand group-aria-selected:text-brand-tint">03</span>
+            <span class="min-w-0">
               <span class="block text-[0.98rem] font-extrabold">فضای جلسات</span>
-              <span class="mt-0.5 block truncate text-[0.72rem] text-inkfaint">جلسات تیمی، جلسات با مشتری</span>
+              <span class="mt-0.5 block text-[0.72rem] text-inkfaint group-aria-selected:text-warmwhite/80">جلسات تیمی، جلسات با مشتری</span>
             </span>
-            <span class="grid h-9 w-9 place-items-center rounded-full border border-ink/15 text-ink transition-all"><svg class="ui-icon icon-rtl-flip " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg></span>
+            <span class="grid h-9 w-9 place-items-center rounded-full border border-ink/15 group-aria-selected:border-brand group-aria-selected:bg-brand group-aria-selected:text-white"><svg class="ui-icon icon-rtl-flip " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg></span>
           </button>
-          <button type="button" role="tab" data-space-btn="event-space" aria-selected="false"
+          <button type="button" role="tab" id="space-tab-event-space" aria-controls="space-event-space" tabindex="-1" data-space-btn="event-space" aria-selected="false"
             class="ws-tab group grid w-full grid-cols-[auto_1fr_auto] items-center gap-4 rounded-2xl border p-4 text-start transition-all duration-500 ease-out-expo border-ink/10 bg-ivory/60 hover:border-ink/30">
-            <span class="text-brand">04</span>
-            <span>
+            <span class="text-brand group-aria-selected:text-brand-tint">04</span>
+            <span class="min-w-0">
               <span class="block text-[0.98rem] font-extrabold">فضای رویداد و آموزش</span>
-              <span class="mt-0.5 block truncate text-[0.72rem] text-inkfaint">کارگاه‌ها، دوره‌ها، رویدادها</span>
+              <span class="mt-0.5 block text-[0.72rem] text-inkfaint group-aria-selected:text-warmwhite/80">کارگاه‌ها، دوره‌ها، رویدادها</span>
             </span>
-            <span class="grid h-9 w-9 place-items-center rounded-full border border-ink/15 text-ink transition-all"><svg class="ui-icon icon-rtl-flip " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg></span>
+            <span class="grid h-9 w-9 place-items-center rounded-full border border-ink/15 group-aria-selected:border-brand group-aria-selected:bg-brand group-aria-selected:text-white"><svg class="ui-icon icon-rtl-flip " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg></span>
           </button>
-          <button type="button" role="tab" data-space-btn="team-office" aria-selected="false"
+          <button type="button" role="tab" id="space-tab-team-office" aria-controls="space-team-office" tabindex="-1" data-space-btn="team-office" aria-selected="false"
             class="ws-tab group grid w-full grid-cols-[auto_1fr_auto] items-center gap-4 rounded-2xl border p-4 text-start transition-all duration-500 ease-out-expo border-ink/10 bg-ivory/60 hover:border-ink/30">
-            <span class="text-brand">05</span>
-            <span>
+            <span class="text-brand group-aria-selected:text-brand-tint">05</span>
+            <span class="min-w-0">
               <span class="block text-[0.98rem] font-extrabold">استقرار تیمی</span>
-              <span class="mt-0.5 block truncate text-[0.72rem] text-inkfaint">تیم‌های کوچک و استارتاپ‌ها</span>
+              <span class="mt-0.5 block text-[0.72rem] text-inkfaint group-aria-selected:text-warmwhite/80">تیم‌های کوچک و استارتاپ‌ها</span>
             </span>
-            <span class="grid h-9 w-9 place-items-center rounded-full border border-ink/15 text-ink transition-all"><svg class="ui-icon icon-rtl-flip " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg></span>
+            <span class="grid h-9 w-9 place-items-center rounded-full border border-ink/15 group-aria-selected:border-brand group-aria-selected:bg-brand group-aria-selected:text-white"><svg class="ui-icon icon-rtl-flip " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg></span>
           </button>
-          <button type="button" role="tab" data-space-btn="shared-facilities" aria-selected="false"
+          <button type="button" role="tab" id="space-tab-shared-facilities" aria-controls="space-shared-facilities" tabindex="-1" data-space-btn="shared-facilities" aria-selected="false"
             class="ws-tab group grid w-full grid-cols-[auto_1fr_auto] items-center gap-4 rounded-2xl border p-4 text-start transition-all duration-500 ease-out-expo border-ink/10 bg-ivory/60 hover:border-ink/30">
-            <span class="text-brand">06</span>
-            <span>
+            <span class="text-brand group-aria-selected:text-brand-tint">06</span>
+            <span class="min-w-0">
               <span class="block text-[0.98rem] font-extrabold">امکانات مشترک</span>
-              <span class="mt-0.5 block truncate text-[0.72rem] text-inkfaint">همهٔ اعضای فضا</span>
+              <span class="mt-0.5 block text-[0.72rem] text-inkfaint group-aria-selected:text-warmwhite/80">همهٔ اعضای فضا</span>
             </span>
-            <span class="grid h-9 w-9 place-items-center rounded-full border border-ink/15 text-ink transition-all"><svg class="ui-icon icon-rtl-flip " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg></span>
+            <span class="grid h-9 w-9 place-items-center rounded-full border border-ink/15 group-aria-selected:border-brand group-aria-selected:bg-brand group-aria-selected:text-white"><svg class="ui-icon icon-rtl-flip " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg></span>
           </button>
           <p class="pt-1 text-[0.72rem] text-inkfaint">برای جزئیات روی هر فضا کلیک کنید</p>
         </div>
         <div class="lg:col-span-7">
-          <div class="ws-stage card relative min-h-[24rem] overflow-hidden md:min-h-[26rem]">
+          <div class="ws-stage card grid min-h-[24rem] overflow-hidden md:min-h-[26rem] lg:h-full">
             
-            <div class="ws-panel absolute inset-0 is-active" data-space-panel="shared-desk" >
+            <div id="space-shared-desk" role="tabpanel" aria-labelledby="space-tab-shared-desk" class="ws-panel relative col-start-1 row-start-1 min-w-0 is-active" data-space-panel="shared-desk" >
               <figure class="absolute inset-0"><img src="/images/coworking-gallery-2.webp" alt="میز اشتراکی" loading="lazy" class="h-full w-full object-cover"></figure>
               <div class="absolute inset-0" style="background-image:linear-gradient(to top, rgba(16,29,42,.92), rgba(16,29,42,.4), transparent)"></div>
               <div class="relative flex h-full flex-col justify-end p-7 md:p-9">
@@ -656,7 +659,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
                 <a href="#reservation" class="btn-brand btn-sm mt-5 self-start" data-no-transition>استعلام رزرو</a>
               </div>
             </div>
-            <div class="ws-panel absolute inset-0 invisible" data-space-panel="dedicated-desk" aria-hidden="true">
+            <div id="space-dedicated-desk" role="tabpanel" aria-labelledby="space-tab-dedicated-desk" class="ws-panel relative col-start-1 row-start-1 min-w-0 invisible" data-space-panel="dedicated-desk" aria-hidden="true">
               <figure class="absolute inset-0"><img src="/images/coworking-gallery-4.webp" alt="میز اختصاصی" loading="lazy" class="h-full w-full object-cover"></figure>
               <div class="absolute inset-0" style="background-image:linear-gradient(to top, rgba(16,29,42,.92), rgba(16,29,42,.4), transparent)"></div>
               <div class="relative flex h-full flex-col justify-end p-7 md:p-9">
@@ -669,7 +672,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
                 <a href="#reservation" class="btn-brand btn-sm mt-5 self-start" data-no-transition>استعلام رزرو</a>
               </div>
             </div>
-            <div class="ws-panel absolute inset-0 invisible" data-space-panel="meeting-room" aria-hidden="true">
+            <div id="space-meeting-room" role="tabpanel" aria-labelledby="space-tab-meeting-room" class="ws-panel relative col-start-1 row-start-1 min-w-0 invisible" data-space-panel="meeting-room" aria-hidden="true">
               <figure class="absolute inset-0"><img src="/images/coworking-meeting.webp" alt="فضای جلسات" loading="lazy" class="h-full w-full object-cover"></figure>
               <div class="absolute inset-0" style="background-image:linear-gradient(to top, rgba(16,29,42,.92), rgba(16,29,42,.4), transparent)"></div>
               <div class="relative flex h-full flex-col justify-end p-7 md:p-9">
@@ -682,7 +685,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
                 <a href="#reservation" class="btn-brand btn-sm mt-5 self-start" data-no-transition>استعلام رزرو</a>
               </div>
             </div>
-            <div class="ws-panel absolute inset-0 invisible" data-space-panel="event-space" aria-hidden="true">
+            <div id="space-event-space" role="tabpanel" aria-labelledby="space-tab-event-space" class="ws-panel relative col-start-1 row-start-1 min-w-0 invisible" data-space-panel="event-space" aria-hidden="true">
               <figure class="absolute inset-0"><img src="/images/bootcamp-workshop.webp" alt="فضای رویداد و آموزش" loading="lazy" class="h-full w-full object-cover"></figure>
               <div class="absolute inset-0" style="background-image:linear-gradient(to top, rgba(16,29,42,.92), rgba(16,29,42,.4), transparent)"></div>
               <div class="relative flex h-full flex-col justify-end p-7 md:p-9">
@@ -695,7 +698,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
                 <a href="#reservation" class="btn-brand btn-sm mt-5 self-start" data-no-transition>استعلام رزرو</a>
               </div>
             </div>
-            <div class="ws-panel absolute inset-0 invisible" data-space-panel="team-office" aria-hidden="true">
+            <div id="space-team-office" role="tabpanel" aria-labelledby="space-tab-team-office" class="ws-panel relative col-start-1 row-start-1 min-w-0 invisible" data-space-panel="team-office" aria-hidden="true">
               <figure class="absolute inset-0"><img src="/images/coworking-gallery-1.webp" alt="استقرار تیمی" loading="lazy" class="h-full w-full object-cover"></figure>
               <div class="absolute inset-0" style="background-image:linear-gradient(to top, rgba(16,29,42,.92), rgba(16,29,42,.4), transparent)"></div>
               <div class="relative flex h-full flex-col justify-end p-7 md:p-9">
@@ -708,7 +711,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
                 <a href="#reservation" class="btn-brand btn-sm mt-5 self-start" data-no-transition>استعلام رزرو</a>
               </div>
             </div>
-            <div class="ws-panel absolute inset-0 invisible" data-space-panel="shared-facilities" aria-hidden="true">
+            <div id="space-shared-facilities" role="tabpanel" aria-labelledby="space-tab-shared-facilities" class="ws-panel relative col-start-1 row-start-1 min-w-0 invisible" data-space-panel="shared-facilities" aria-hidden="true">
               <figure class="absolute inset-0"><img src="/images/coworking-community.webp" alt="امکانات مشترک" loading="lazy" class="h-full w-full object-cover"></figure>
               <div class="absolute inset-0" style="background-image:linear-gradient(to top, rgba(16,29,42,.92), rgba(16,29,42,.4), transparent)"></div>
               <div class="relative flex h-full flex-col justify-end p-7 md:p-9">
@@ -741,30 +744,30 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
     <h2 class="statement text-display-lg text-ink" data-reveal-lines>فضا را از نزدیک ببینید</h2>
     
   </header>
-      <div class="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4" data-reveal-group>
+      <div class="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
         
-        <figure class="media-frame group relative col-span-2 aspect-[4/3] md:row-span-2 md:aspect-auto md:h-full" data-cursor="کاوش">
+        <figure class="media-frame group relative col-span-2 aspect-[4/3] md:row-span-2 md:aspect-auto md:h-full">
           <img src="/images/coworking-hero.webp" alt="فضای کار مشترک با نور طبیعی" loading="lazy" class="img-zoom">
         </figure>
-        <figure class="media-frame group relative aspect-square" data-cursor="کاوش">
+        <figure class="media-frame group relative aspect-square">
           <img src="/images/coworking-gallery-1.webp" alt="راهروی فضای کار با پودهای جلساتی" loading="lazy" class="img-zoom">
         </figure>
-        <figure class="media-frame group relative aspect-square" data-cursor="کاوش">
+        <figure class="media-frame group relative aspect-square">
           <img src="/images/coworking-gallery-2.webp" alt="میزهای کار اشتراکی" loading="lazy" class="img-zoom">
         </figure>
-        <figure class="media-frame group relative aspect-square" data-cursor="کاوش">
+        <figure class="media-frame group relative aspect-square">
           <img src="/images/coworking-gallery-4.webp" alt="میز کار اختصاصی" loading="lazy" class="img-zoom">
         </figure>
-        <figure class="media-frame group relative aspect-square" data-cursor="کاوش">
+        <figure class="media-frame group relative aspect-square">
           <img src="/images/coworking-gallery-5.webp" alt="گوشه‌ای آرام برای تمرکز" loading="lazy" class="img-zoom">
         </figure>
-        <figure class="media-frame group relative aspect-square" data-cursor="کاوش">
+        <figure class="media-frame group relative aspect-square">
           <img src="/images/coworking-gallery-3.webp" alt="فضای هم‌نشینی کاربران" loading="lazy" class="img-zoom">
         </figure>
-        <figure class="media-frame group relative aspect-square" data-cursor="کاوش">
+        <figure class="media-frame group relative aspect-square">
           <img src="/images/coworking-community.webp" alt="کافه‌فضای داخلی" loading="lazy" class="img-zoom">
         </figure>
-        <figure class="media-frame group relative aspect-square" data-cursor="کاوش">
+        <figure class="media-frame group relative col-span-2 aspect-[2/1]">
           <img src="/images/coworking-meeting.webp" alt="اتاق جلسات" loading="lazy" class="img-zoom">
         </figure>
       </div>
@@ -783,49 +786,49 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
       <span class="text-[0.78rem] font-bold">امکانات و رفاهیات</span>
     </div>
     <h2 class="statement text-display-lg text-ink" data-reveal-lines>هرچه برای یک روز کاری کامل لازم دارید</h2>
-    <p class="lead-text mt-5">امکانات پیشنهادی فضای کاری آرکا، در چهار گروه:</p>
+    <p class="lead-text mt-5">این امکانات برای فضای کاری آرکا پیشنهاد شده‌اند. فهرست نهایی پس از بازدید از فضا اعلام می‌شود.</p>
   </header>
-      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-reveal-group>
+      <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         
-        <div class="card group p-6 transition-all duration-500 hover:-translate-y-1 hover:shadow-card-lg">
-          <span class="grid h-12 w-12 place-items-center rounded-2xl bg-brand-soft text-brand transition-colors group-hover:bg-brand group-hover:text-white"><svg class="ui-icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0M5.8 12.4a9 9 0 0 1 12.4 0M9 15.7a4.4 4.4 0 0 1 6 0"/><circle cx="12" cy="19" r="1.1" fill="currentColor" stroke="none"/></svg></span>
-          <h3 class="mt-4 text-[0.92rem] font-extrabold text-ink">اینترنت پرسرعت</h3>
-          <p class="mt-2 text-[0.78rem] leading-relaxed text-inkmute">اتصال پایدار و پشتیبان‌گیری‌شده برای روزهای کاری بدون وقفه.</p>
+        <div class="card grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 p-5 sm:block sm:p-6">
+          <span class="row-span-2 grid h-11 w-11 place-items-center rounded-2xl bg-brand-soft text-brand"><svg class="ui-icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0M5.8 12.4a9 9 0 0 1 12.4 0M9 15.7a4.4 4.4 0 0 1 6 0"/><circle cx="12" cy="19" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+          <h3 class="text-[0.95rem] font-extrabold text-ink sm:mt-4">اینترنت پرسرعت</h3>
+          <p class="text-[0.83rem] leading-relaxed text-inkmute sm:mt-2">اتصال پایدار و پشتیبان‌گیری‌شده برای روزهای کاری بدون وقفه.</p>
         </div>
-        <div class="card group p-6 transition-all duration-500 hover:-translate-y-1 hover:shadow-card-lg">
-          <span class="grid h-12 w-12 place-items-center rounded-2xl bg-brand-soft text-brand transition-colors group-hover:bg-brand group-hover:text-white"><svg class="ui-icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3.5h10V8M7 17.5H4.5v-7h15v7H17"/><rect x="7" y="14.5" width="10" height="6" rx="1"/></svg></span>
-          <h3 class="mt-4 text-[0.92rem] font-extrabold text-ink">چاپ و کپی</h3>
-          <p class="mt-2 text-[0.78rem] leading-relaxed text-inkmute">دسترسی به پرینتر و اسکنر در فضای اداری مشترک.</p>
+        <div class="card grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 p-5 sm:block sm:p-6">
+          <span class="row-span-2 grid h-11 w-11 place-items-center rounded-2xl bg-brand-soft text-brand"><svg class="ui-icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3.5h10V8M7 17.5H4.5v-7h15v7H17"/><rect x="7" y="14.5" width="10" height="6" rx="1"/></svg></span>
+          <h3 class="text-[0.95rem] font-extrabold text-ink sm:mt-4">چاپ و کپی</h3>
+          <p class="text-[0.83rem] leading-relaxed text-inkmute sm:mt-2">دسترسی به پرینتر و اسکنر در فضای اداری مشترک.</p>
         </div>
-        <div class="card group p-6 transition-all duration-500 hover:-translate-y-1 hover:shadow-card-lg">
-          <span class="grid h-12 w-12 place-items-center rounded-2xl bg-brand-soft text-brand transition-colors group-hover:bg-brand group-hover:text-white"><svg class="ui-icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 8h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M16.5 9.5H19a2.5 2.5 0 0 1 0 5h-2.5M4.5 21.5h12"/></svg></span>
-          <h3 class="mt-4 text-[0.92rem] font-extrabold text-ink">قهوه و پذیرایی</h3>
-          <p class="mt-2 text-[0.78rem] leading-relaxed text-inkmute">ایستگاه نوشیدنی گرم؛ سوخت روزانهٔ کارهای بزرگ.</p>
+        <div class="card grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 p-5 sm:block sm:p-6">
+          <span class="row-span-2 grid h-11 w-11 place-items-center rounded-2xl bg-brand-soft text-brand"><svg class="ui-icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 8h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M16.5 9.5H19a2.5 2.5 0 0 1 0 5h-2.5M4.5 21.5h12"/></svg></span>
+          <h3 class="text-[0.95rem] font-extrabold text-ink sm:mt-4">قهوه و پذیرایی</h3>
+          <p class="text-[0.83rem] leading-relaxed text-inkmute sm:mt-2">ایستگاه نوشیدنی گرم؛ سوخت روزانهٔ کارهای بزرگ.</p>
         </div>
-        <div class="card group p-6 transition-all duration-500 hover:-translate-y-1 hover:shadow-card-lg">
-          <span class="grid h-12 w-12 place-items-center rounded-2xl bg-brand-soft text-brand transition-colors group-hover:bg-brand group-hover:text-white"><svg class="ui-icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-4 0h8M8 10.5h.01M12 10.5h.01M16 10.5h.01"/></svg></span>
-          <h3 class="mt-4 text-[0.92rem] font-extrabold text-ink">اتاق جلسات مجهز</h3>
-          <p class="mt-2 text-[0.78rem] leading-relaxed text-inkmute">فضای گفت‌وگو با نمایشگر و امکان برقراری جلسهٔ آنلاین.</p>
+        <div class="card grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 p-5 sm:block sm:p-6">
+          <span class="row-span-2 grid h-11 w-11 place-items-center rounded-2xl bg-brand-soft text-brand"><svg class="ui-icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-4 0h8M8 10.5h.01M12 10.5h.01M16 10.5h.01"/></svg></span>
+          <h3 class="text-[0.95rem] font-extrabold text-ink sm:mt-4">اتاق جلسات مجهز</h3>
+          <p class="text-[0.83rem] leading-relaxed text-inkmute sm:mt-2">فضای گفت‌وگو با نمایشگر و امکان برقراری جلسهٔ آنلاین.</p>
         </div>
-        <div class="card group p-6 transition-all duration-500 hover:-translate-y-1 hover:shadow-card-lg">
-          <span class="grid h-12 w-12 place-items-center rounded-2xl bg-brand-soft text-brand transition-colors group-hover:bg-brand group-hover:text-white"><svg class="ui-icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M12 3.5v17M8.5 9h1m4 0h1"/></svg></span>
-          <h3 class="mt-4 text-[0.92rem] font-extrabold text-ink">لوکر و نگهداری وسایل</h3>
-          <p class="mt-2 text-[0.78rem] leading-relaxed text-inkmute">جای امن برای نگهداری تجهیزات و مدارک کاری.</p>
+        <div class="card grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 p-5 sm:block sm:p-6">
+          <span class="row-span-2 grid h-11 w-11 place-items-center rounded-2xl bg-brand-soft text-brand"><svg class="ui-icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M12 3.5v17M8.5 9h1m4 0h1"/></svg></span>
+          <h3 class="text-[0.95rem] font-extrabold text-ink sm:mt-4">لوکر و نگهداری وسایل</h3>
+          <p class="text-[0.83rem] leading-relaxed text-inkmute sm:mt-2">جای امن برای نگهداری تجهیزات و مدارک کاری.</p>
         </div>
-        <div class="card group p-6 transition-all duration-500 hover:-translate-y-1 hover:shadow-card-lg">
-          <span class="grid h-12 w-12 place-items-center rounded-2xl bg-brand-soft text-brand transition-colors group-hover:bg-brand group-hover:text-white"><svg class="ui-icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.3 4.7 5.2.7-3.8 3.6.9 5.1L12 15.1l-4.6 2.5.9-5.1L4.5 8.9l5.2-.7z"/></svg></span>
-          <h3 class="mt-4 text-[0.92rem] font-extrabold text-ink">نظافت و آرامش</h3>
-          <p class="mt-2 text-[0.78rem] leading-relaxed text-inkmute">محیطی تمیز و منظم؛ چون تمرکز، مهمان فضای مرتب است.</p>
+        <div class="card grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 p-5 sm:block sm:p-6">
+          <span class="row-span-2 grid h-11 w-11 place-items-center rounded-2xl bg-brand-soft text-brand"><svg class="ui-icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.3 4.7 5.2.7-3.8 3.6.9 5.1L12 15.1l-4.6 2.5.9-5.1L4.5 8.9l5.2-.7z"/></svg></span>
+          <h3 class="text-[0.95rem] font-extrabold text-ink sm:mt-4">نظافت و آرامش</h3>
+          <p class="text-[0.83rem] leading-relaxed text-inkmute sm:mt-2">محیطی تمیز و منظم؛ چون تمرکز، مهمان فضای مرتب است.</p>
         </div>
-        <div class="card group p-6 transition-all duration-500 hover:-translate-y-1 hover:shadow-card-lg">
-          <span class="grid h-12 w-12 place-items-center rounded-2xl bg-brand-soft text-brand transition-colors group-hover:bg-brand group-hover:text-white"><svg class="ui-icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M8 3.5v4M16 3.5v4M4 10.5h16m-8 4.5h.01M8 15h.01M16 15h.01"/></svg></span>
-          <h3 class="mt-4 text-[0.92rem] font-extrabold text-ink">برگزاری رویداد</h3>
-          <p class="mt-2 text-[0.78rem] leading-relaxed text-inkmute">امکان استفاده از فضا برای دورهم‌ها و برنامه‌های آموزشی.</p>
+        <div class="card grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 p-5 sm:block sm:p-6">
+          <span class="row-span-2 grid h-11 w-11 place-items-center rounded-2xl bg-brand-soft text-brand"><svg class="ui-icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M8 3.5v4M16 3.5v4M4 10.5h16m-8 4.5h.01M8 15h.01M16 15h.01"/></svg></span>
+          <h3 class="text-[0.95rem] font-extrabold text-ink sm:mt-4">برگزاری رویداد</h3>
+          <p class="text-[0.83rem] leading-relaxed text-inkmute sm:mt-2">امکان استفاده از فضا برای دورهم‌ها و برنامه‌های آموزشی.</p>
         </div>
-        <div class="card group p-6 transition-all duration-500 hover:-translate-y-1 hover:shadow-card-lg">
-          <span class="grid h-12 w-12 place-items-center rounded-2xl bg-brand-soft text-brand transition-colors group-hover:bg-brand group-hover:text-white"><svg class="ui-icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 13a7.5 7.5 0 0 1 15 0"/><rect x="3" y="12.5" width="4" height="6.5" rx="1.8"/><rect x="17" y="12.5" width="4" height="6.5" rx="1.8"/><path d="M19 19a3.5 3.5 0 0 1-3.5 2.5H13"/></svg></span>
-          <h3 class="mt-4 text-[0.92rem] font-extrabold text-ink">پشتیبانی حاضر</h3>
-          <p class="mt-2 text-[0.78rem] leading-relaxed text-inkmute">تیم فضا برای پاسخ‌گویی به نیازهای روزمرهٔ کاری شما.</p>
+        <div class="card grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 p-5 sm:block sm:p-6">
+          <span class="row-span-2 grid h-11 w-11 place-items-center rounded-2xl bg-brand-soft text-brand"><svg class="ui-icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 13a7.5 7.5 0 0 1 15 0"/><rect x="3" y="12.5" width="4" height="6.5" rx="1.8"/><rect x="17" y="12.5" width="4" height="6.5" rx="1.8"/><path d="M19 19a3.5 3.5 0 0 1-3.5 2.5H13"/></svg></span>
+          <h3 class="text-[0.95rem] font-extrabold text-ink sm:mt-4">پشتیبانی حاضر</h3>
+          <p class="text-[0.83rem] leading-relaxed text-inkmute sm:mt-2">تیم فضا برای پاسخ‌گویی به نیازهای روزمرهٔ کاری شما.</p>
         </div>
       </div>
 
@@ -837,38 +840,38 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
       <span class="kicker-rule"></span>
       <span class="text-[0.78rem] font-bold">تجهیزات و منابع</span>
     </div>
-    <h2 class="statement text-display-lg text-ink" data-reveal-lines>تجهیزات آماده استفاده</h2>
-    <p class="lead-text mt-5">از تجهیزات اداری پایه تا زیرساخت برگزاری رویداد؛ هدف این است که فقط لپ‌تاپ خود را بیاورید و بقیه با ما باشد.</p>
+    <h2 class="statement text-display-lg text-ink" data-reveal-lines>تجهیزات پیشنهادی</h2>
+    <p class="lead-text mt-5">اگر برای جلسه یا رویداد به تجهیزات خاصی نیاز دارید، پیش از بازدید با دفتر تماس بگیرید.</p>
   </header>
           <p class="mt-6 flex items-start gap-2 text-[0.74rem] leading-relaxed text-inkfaint">
             <svg class="ui-icon mt-0.5 shrink-0 text-brand" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 13.8 9l5.7 1.8-5.7 1.8L12 18.5l-1.8-5.9L4.5 10.8 10.2 9z"/></svg>فهرست دقیق تجهیزات پس از تأیید مجموعه اعلام می‌شود.
           </p>
         </div>
         <div class="lg:col-span-7">
-          <div class="grid grid-cols-2 gap-3 sm:grid-cols-3" data-reveal-group>
+          <div class="grid grid-cols-2 gap-4 sm:grid-cols-3">
             
-            <div class="flex items-center gap-3 rounded-xl border border-ink/10 bg-ivory/60 px-4 py-3.5">
-              <span class="text-brand"><svg class="ui-icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20.5h6M12 16.5v4"/></svg></span>
+            <div class="flex items-center gap-x-3 rounded-xl border border-ink/10 bg-ivory/60 px-3 py-4 sm:px-4">
+              <span class="shrink-0 text-brand"><svg class="ui-icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20.5h6M12 16.5v4"/></svg></span>
               <span class="text-[0.8rem] font-bold text-inkmute">نمایشگر و اتصالات</span>
             </div>
-            <div class="flex items-center gap-3 rounded-xl border border-ink/10 bg-ivory/60 px-4 py-3.5">
-              <span class="text-brand"><svg class="ui-icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="11" rx="2"/><path d="M7 9.5h6M7 12h3.5M6 20.5 9.5 15.5M18 20.5 14.5 15.5"/></svg></span>
+            <div class="flex items-center gap-x-3 rounded-xl border border-ink/10 bg-ivory/60 px-3 py-4 sm:px-4">
+              <span class="shrink-0 text-brand"><svg class="ui-icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="11" rx="2"/><path d="M7 9.5h6M7 12h3.5M6 20.5 9.5 15.5M18 20.5 14.5 15.5"/></svg></span>
               <span class="text-[0.8rem] font-bold text-inkmute">وایت‌برد و لوازم جلسه</span>
             </div>
-            <div class="flex items-center gap-3 rounded-xl border border-ink/10 bg-ivory/60 px-4 py-3.5">
-              <span class="text-brand"><svg class="ui-icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="9" rx="2"/><path d="M12 15v3m-3.5 3h7M7.5 10.5h.01M10.5 10.5h4.5"/></svg></span>
+            <div class="flex items-center gap-x-3 rounded-xl border border-ink/10 bg-ivory/60 px-3 py-4 sm:px-4">
+              <span class="shrink-0 text-brand"><svg class="ui-icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="9" rx="2"/><path d="M12 15v3m-3.5 3h7M7.5 10.5h.01M10.5 10.5h4.5"/></svg></span>
               <span class="text-[0.8rem] font-bold text-inkmute">پروژکتور و صدا</span>
             </div>
-            <div class="flex items-center gap-3 rounded-xl border border-ink/10 bg-ivory/60 px-4 py-3.5">
-              <span class="text-brand"><svg class="ui-icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8m8 0h2.5A1.5 1.5 0 0 1 20 5.5V8m0 8v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16m4-4h8v4H8z"/></svg></span>
+            <div class="flex items-center gap-x-3 rounded-xl border border-ink/10 bg-ivory/60 px-3 py-4 sm:px-4">
+              <span class="shrink-0 text-brand"><svg class="ui-icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8m8 0h2.5A1.5 1.5 0 0 1 20 5.5V8m0 8v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16m4-4h8v4H8z"/></svg></span>
               <span class="text-[0.8rem] font-bold text-inkmute">اسکنر و اسناد اداری</span>
             </div>
-            <div class="flex items-center gap-3 rounded-xl border border-ink/10 bg-ivory/60 px-4 py-3.5">
-              <span class="text-brand"><svg class="ui-icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h3l1.5 4.5-2 1.5a11 11 0 0 0 5 5l1.5-2 4.5 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 5 5.7 2 2 0 0 1 7 3.5Z"/></svg></span>
+            <div class="flex items-center gap-x-3 rounded-xl border border-ink/10 bg-ivory/60 px-3 py-4 sm:px-4">
+              <span class="shrink-0 text-brand"><svg class="ui-icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h3l1.5 4.5-2 1.5a11 11 0 0 0 5 5l1.5-2 4.5 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 5 5.7 2 2 0 0 1 7 3.5Z"/></svg></span>
               <span class="text-[0.8rem] font-bold text-inkmute">فضای تماس تلفنی</span>
             </div>
-            <div class="flex items-center gap-3 rounded-xl border border-ink/10 bg-ivory/60 px-4 py-3.5">
-              <span class="text-brand"><svg class="ui-icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5V11m-5.5-5a7.5 7.5 0 1 0 11 0"/></svg></span>
+            <div class="flex items-center gap-x-3 rounded-xl border border-ink/10 bg-ivory/60 px-3 py-4 sm:px-4">
+              <span class="shrink-0 text-brand"><svg class="ui-icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5V11m-5.5-5a7.5 7.5 0 1 0 11 0"/></svg></span>
               <span class="text-[0.8rem] font-bold text-inkmute">برق اضطراری</span>
             </div>
           </div>
@@ -924,27 +927,27 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
     <h2 class="statement text-display-lg text-ink" data-reveal-lines>از استعلام تا استقرار در فضا</h2>
     <p class="lead-text mt-5">مسیر پیشنهادی پیوستن به فضای کاری آرکا:</p>
   </header>
-      <ol class="mt-12 grid gap-4 md:grid-cols-4" data-reveal-group>
+      <ol class="mt-12 grid gap-4 md:grid-cols-4">
         
-        <li class="card relative overflow-hidden p-6">
-          <span class="index-numeral absolute -top-2 end-3 text-[3.2rem]">01</span>
-          <h3 class="relative mt-6 text-[0.95rem] font-extrabold text-ink">استعلام و مشاوره اولیه</h3>
-          <p class="relative mt-2 text-[0.79rem] leading-relaxed text-inkmute">ارزیابی نیاز شما و معرفی فضای مناسب</p>
+        <li class="card p-6">
+          <span class="index-numeral block text-end text-[2.6rem]">01</span>
+          <h3 class="mt-4 text-[0.95rem] font-extrabold text-ink">استعلام و مشاوره اولیه</h3>
+          <p class="mt-2 text-[0.79rem] leading-relaxed text-inkmute">ارزیابی نیاز شما و معرفی فضای مناسب</p>
         </li>
-        <li class="card relative overflow-hidden p-6">
-          <span class="index-numeral absolute -top-2 end-3 text-[3.2rem]">02</span>
-          <h3 class="relative mt-6 text-[0.95rem] font-extrabold text-ink">بازدید از فضا</h3>
-          <p class="relative mt-2 text-[0.79rem] leading-relaxed text-inkmute">دیدن محیط و امکانات از نزدیک</p>
+        <li class="card p-6">
+          <span class="index-numeral block text-end text-[2.6rem]">02</span>
+          <h3 class="mt-4 text-[0.95rem] font-extrabold text-ink">بازدید از فضا</h3>
+          <p class="mt-2 text-[0.79rem] leading-relaxed text-inkmute">دیدن محیط و امکانات از نزدیک</p>
         </li>
-        <li class="card relative overflow-hidden p-6">
-          <span class="index-numeral absolute -top-2 end-3 text-[3.2rem]">03</span>
-          <h3 class="relative mt-6 text-[0.95rem] font-extrabold text-ink">انتخاب قالب همکاری</h3>
-          <p class="relative mt-2 text-[0.79rem] leading-relaxed text-inkmute">توافق بر نوع فضا و شرایط استفاده</p>
+        <li class="card p-6">
+          <span class="index-numeral block text-end text-[2.6rem]">03</span>
+          <h3 class="mt-4 text-[0.95rem] font-extrabold text-ink">انتخاب قالب همکاری</h3>
+          <p class="mt-2 text-[0.79rem] leading-relaxed text-inkmute">توافق بر نوع فضا و شرایط استفاده</p>
         </li>
-        <li class="card relative overflow-hidden p-6">
-          <span class="index-numeral absolute -top-2 end-3 text-[3.2rem]">04</span>
-          <h3 class="relative mt-6 text-[0.95rem] font-extrabold text-ink">استقرار و شروع کار</h3>
-          <p class="relative mt-2 text-[0.79rem] leading-relaxed text-inkmute">آماده‌سازی محل و خوش‌آمدگویی به شما</p>
+        <li class="card p-6">
+          <span class="index-numeral block text-end text-[2.6rem]">04</span>
+          <h3 class="mt-4 text-[0.95rem] font-extrabold text-ink">استقرار و شروع کار</h3>
+          <p class="mt-2 text-[0.79rem] leading-relaxed text-inkmute">آماده‌سازی محل و خوش‌آمدگویی به شما</p>
         </li>
       </ol>
       <p class="mt-6 flex items-center gap-2 text-[0.74rem] text-inkfaint"><svg class="ui-icon text-brand" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 13.8 9l5.7 1.8-5.7 1.8L12 18.5l-1.8-5.9L4.5 10.8 10.2 9z"/></svg>مراحل دقیق پس از نهایی‌شدن شیوه‌های همکاری اعلام می‌شود.</p>
@@ -1005,7 +1008,55 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
   </header>
         <a href="/faq" class="btn-outline btn-sm mt-6">تماس با ما</a>
       </div>
-      <div class="lg:col-span-8" id="coworking-faq-mount" data-reveal="up"></div>
+      <div class="lg:col-span-8">
+        <div class="accordion space-y-3.5" id="coworking-faq" data-accordion data-single="true">
+    
+    <div class="accordion-item " data-open="true">
+      <h3>
+        <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="coworking-faq-p0">
+          <span class="text-[0.95rem] font-extrabold leading-relaxed">فضای کاری آرکا کجاست؟</span>
+          <span class="accordion-icon"><svg class="ui-icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+        </button>
+      </h3>
+      <div class="accordion-panel" id="coworking-faq-p0" role="region">
+        <div><p class="px-5 pb-5 text-sm-body leading-loose text-inkmute md:px-6">دفتر و آموزشگاه چابک‌سازان آرکا در بلوار فرهنگ مشهد قرار دارد. ورودی مستقل فضای کاری هم‌زمان با آماده‌سازی نهایی اعلام می‌شود؛ برای هماهنگی بازدید با ما در ارتباط باشید.</p></div>
+      </div>
+    </div>
+    <div class="accordion-item " data-open="false">
+      <h3>
+        <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="coworking-faq-p1">
+          <span class="text-[0.95rem] font-extrabold leading-relaxed">چه نوع فضاهایی برای کار در دسترس است؟</span>
+          <span class="accordion-icon"><svg class="ui-icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+        </button>
+      </h3>
+      <div class="accordion-panel" id="coworking-faq-p1" role="region">
+        <div><p class="px-5 pb-5 text-sm-body leading-loose text-inkmute md:px-6">چارچوب پیشنهادی ما شامل میز اشتراکی، میز اختصاصی، اتاق جلسات، فضای رویداد و استقرار تیمی است. فهرست نهایی و وضعیت هر فضا پس از بازدید و تأیید اعلام می‌شود.</p></div>
+      </div>
+    </div>
+    <div class="accordion-item " data-open="false">
+      <h3>
+        <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="coworking-faq-p2">
+          <span class="text-[0.95rem] font-extrabold leading-relaxed">چگونه فضای مناسب را رزرو کنم؟</span>
+          <span class="accordion-icon"><svg class="ui-icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+        </button>
+      </h3>
+      <div class="accordion-panel" id="coworking-faq-p2" role="region">
+        <div><p class="px-5 pb-5 text-sm-body leading-loose text-inkmute md:px-6">فرم استعلام رزرو را در صفحهٔ فضای کاری تکمیل کنید تا برای هماهنگی بازدید و بررسی شرایط با شما تماس بگیریم. ثبت فرم به معنای رزرو قطعی نیست؛ پس از بازدید و توافق، رزرو شما نهایی می‌شود.</p></div>
+      </div>
+    </div>
+    <div class="accordion-item " data-open="false">
+      <h3>
+        <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="coworking-faq-p3">
+          <span class="text-[0.95rem] font-extrabold leading-relaxed">امکانات فضا شامل چه مواردی است؟</span>
+          <span class="accordion-icon"><svg class="ui-icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+        </button>
+      </h3>
+      <div class="accordion-panel" id="coworking-faq-p3" role="region">
+        <div><p class="px-5 pb-5 text-sm-body leading-loose text-inkmute md:px-6">اینترنت پرسرعت، چاپ و کپی، پذیرایی، اتاق جلسات مجهز و لوکر از جمله امکانات پیشنهادی فضا است. فهرست کامل پس از تأیید نهایی منتشر می‌شود.</p></div>
+      </div>
+    </div>
+  </div>
+      </div>
     </div>
   </section>
 
@@ -1026,12 +1077,13 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
       <span class="kicker-rule"></span>
       <span class="text-[0.78rem] font-bold">استعلام رزرو</span>
     </div>
-    <h2 class="statement text-display-lg text-warmwhite" data-reveal-lines>فضای مناسب کسب‌وکار خود را رزرو کنید</h2>
+    <h2 class="statement text-display-lg text-warmwhite" data-reveal-lines>استعلام شرایط و هماهنگی بازدید</h2>
     
   </header>
-          <p class="lead-text mt-6">فرم زیر را تکمیل کنید تا برای هماهنگی بازدید و بررسی شرایط با شما تماس بگیریم. این فرم ثبت نهایی رزرو نیست؛ پس از بازدید و توافق، رزرو شما قطعی می‌شود.</p>
+          <p class="lead-text mt-6">برای استعلام و هماهنگی بازدید با دفتر تماس بگیرید. این فرم نمایشی است و اطلاعات شما را ارسال نمی‌کند.</p>
+          <a href="tel:+989395389820" class="btn-outline-light mt-5"><svg class="ui-icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h3l1.5 4.5-2 1.5a11 11 0 0 0 5 5l1.5-2 4.5 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 5 5.7 2 2 0 0 1 7 3.5Z"/></svg><span class="ltr-num">۰۹۳۹ ۵۳۸ ۹۸۲۰</span></a>
         </div>
-        <div class="lg:col-span-8" data-reveal="up">
+        <div class="min-w-0 lg:col-span-8">
           <div class="card p-7 text-ink md:p-9" data-form-scope>
             <form data-form id="coworking-reservation-form">
               <div class="grid gap-5 md:grid-cols-2">
@@ -1089,7 +1141,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
               </div>
               <div class="mt-8 flex flex-wrap items-center justify-between gap-5">
                 <p class="max-w-xs text-[0.72rem] leading-relaxed text-inkfaint">با ثبت درخواست، با سیاست حفظ حریم خصوصی موافقت می‌کنم.</p>
-                <button type="submit" class="btn-brand btn-lg">ارسال استعلام رزرو<span class="btn-arrow"><svg class="ui-icon icon-rtl-flip " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg></span></button>
+                <button type="submit" class="btn-brand btn-lg">بررسی فرم نمایشی<span class="btn-arrow"><svg class="ui-icon icon-rtl-flip " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg></span></button>
               </div>
             </form>
           </div>
@@ -1098,64 +1150,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
     </div>
   </section>
   </main>
-<section class="pre-footer relative overflow-hidden bg-midnight text-warmwhite on-dark" data-prefooter>
-    <div class="absolute inset-0 bg-grid-dark opacity-60"></div>
-    <div class="absolute inset-0 bg-noise"></div>
-    <div class="pointer-events-none absolute -top-24 end-[8%] hidden opacity-[0.07] lg:block" data-parallax="10"><svg class="arch-mark " width="420" height="420" viewBox="0 0 48 48" fill="none" stroke="currentColor" aria-hidden="true">
-  <path d="M12 42V23a12 12 0 0 1 24 0v19" stroke-width="1.1" stroke-linecap="round"/>
-  <path d="M19 42V24a5 5 0 0 1 10 0v18" stroke-width="0.792" stroke-linecap="round" opacity=".55"/>
-  <path d="M6 42h36" stroke-width="1.1" stroke-linecap="round"/>
-  <circle cx="24" cy="5.6" r="2.4" fill="currentColor" stroke="none"/>
-</svg></div>
-    <div class="shell relative py-20 md:py-28">
-      <div class="kicker-row mb-6" data-reveal="up">
-        <span class="kicker-rule"></span>
-        <span class="text-[0.78rem] font-bold">قدم بعدی</span>
-      </div>
-      <div class="grid items-end gap-10 lg:grid-cols-12">
-        <div class="lg:col-span-7">
-          <h2 class="statement text-display-lg text-warmwhite" data-reveal-lines>مسیر رشد کسب‌وکارتان را از همین‌جا آغاز کنید.</h2>
-          <p class="lead-text mt-6 max-w-2xl" data-reveal="up" data-reveal-delay="140">بدون توجه به آنکه در کدام مرحله از مسیر هستید، ما از ابتدای راه در کنارتان خواهیم ماند — از نخستین جلسه شناخت تا استقرار ساختار، آموزش تیم و ساختن فضای کار.</p>
-          <div class="mt-8 flex flex-wrap gap-3.5" data-reveal="up" data-reveal-delay="220">
-            <a href="/contact" class="btn-brand">گفت‌وگو با ما<span class="btn-arrow"><svg class="ui-icon icon-rtl-flip " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg></span></a>
-          </div>
-        </div>
-        <div class="lg:col-span-5" data-reveal-group>
-          
-          <a href="/consulting#request" class="group/pf group flex items-center justify-between gap-4 border-b border-warmwhite/12 py-5 transition-colors duration-300 hover:border-brand" data-curtain-label="درخواست مشاوره">
-            <span class="flex items-center gap-4">
-              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-warmwhite/15 text-brand-tint transition-all duration-300 group-hover/pf:border-brand group-hover/pf:bg-brand group-hover/pf:text-white"><svg class="ui-icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><circle cx="11" cy="11" r="3"/><path d="m18.5 18.5-2.9-2.9"/></svg></span>
-              <span>
-                <span class="block font-extrabold text-warmwhite">درخواست مشاوره</span>
-                <span class="mt-0.5 block text-xs text-warmwhite/55">بررسی چالش‌ها و شناخت مسیر رشد</span>
-              </span>
-            </span>
-            <span class="text-warmwhite/40 transition-all duration-300 group-hover/pf:translate-x-[-4px] group-hover/pf:text-brand-tint rtl:group-hover/pf:translate-x-[4px]"><svg class="ui-icon icon-rtl-flip " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg></span>
-          </a>
-          <a href="/academy" class="group/pf group flex items-center justify-between gap-4 border-b border-warmwhite/12 py-5 transition-colors duration-300 hover:border-brand" data-curtain-label="کاوش آکادمی">
-            <span class="flex items-center gap-4">
-              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-warmwhite/15 text-brand-tint transition-all duration-300 group-hover/pf:border-brand group-hover/pf:bg-brand group-hover/pf:text-white"><svg class="ui-icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 8.5 4.7L12 12.9 3.5 8.2z"/><path d="m4 12.5 8 4.5 8-4.5M4 16.5l8 4.5 8-4.5"/></svg></span>
-              <span>
-                <span class="block font-extrabold text-warmwhite">کاوش آکادمی</span>
-                <span class="mt-0.5 block text-xs text-warmwhite/55">دوره‌ها و منابع آموزشی کاربردی</span>
-              </span>
-            </span>
-            <span class="text-warmwhite/40 transition-all duration-300 group-hover/pf:translate-x-[-4px] group-hover/pf:text-brand-tint rtl:group-hover/pf:translate-x-[4px]"><svg class="ui-icon icon-rtl-flip " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg></span>
-          </a>
-          <a href="/coworking#reservation" class="group/pf group flex items-center justify-between gap-4 border-b border-warmwhite/12 py-5 transition-colors duration-300 hover:border-brand" data-curtain-label="بازدید از فضا">
-            <span class="flex items-center gap-4">
-              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-warmwhite/15 text-brand-tint transition-all duration-300 group-hover/pf:border-brand group-hover/pf:bg-brand group-hover/pf:text-white"><svg class="ui-icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span>
-              <span>
-                <span class="block font-extrabold text-warmwhite">بازدید از فضا</span>
-                <span class="mt-0.5 block text-xs text-warmwhite/55">استعلام رزرو فضای کاری مناسب شما</span>
-              </span>
-            </span>
-            <span class="text-warmwhite/40 transition-all duration-300 group-hover/pf:translate-x-[-4px] group-hover/pf:text-brand-tint rtl:group-hover/pf:translate-x-[4px]"><svg class="ui-icon icon-rtl-flip " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg></span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+
 <footer class="site-footer relative overflow-hidden bg-abyss text-warmwhite on-dark">
     <div class="absolute inset-0 bg-noise"></div>
     <div class="shell relative pt-16 md:pt-20">

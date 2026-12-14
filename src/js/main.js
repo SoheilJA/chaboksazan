@@ -3,21 +3,6 @@
  * control to the current page module (SSG-baked body carries data-* ctx).
  */
 
-/* Fonts (Vazirmatn for Persian) */
-import '@fontsource/vazirmatn/300.css'
-import '@fontsource/vazirmatn/400.css'
-import '@fontsource/vazirmatn/500.css'
-import '@fontsource/vazirmatn/600.css'
-import '@fontsource/vazirmatn/700.css'
-import '@fontsource/vazirmatn/800.css'
-import '@fontsource/vazirmatn/900.css'
-
-/* Styles */
-import '../styles/tokens.css'
-import '../styles/typography.css'
-import '../styles/animations.css'
-import '../styles/main.css'
-
 import { fa } from './data/translations/fa.js'
 
 import { markMotion, initReveals } from './core/motion.js'
@@ -82,7 +67,7 @@ async function boot() {
   }
 
   // Deep link
-  if (location.hash) {
+  if (location.hash && ctx.page !== 'coworking') {
     const target = document.getElementById(location.hash.slice(1))
     if (target) setTimeout(() => scrollToTarget(target), env.reducedMotion ? 0 : 350)
   }

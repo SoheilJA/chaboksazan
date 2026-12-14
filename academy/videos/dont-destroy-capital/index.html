@@ -20,26 +20,29 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/icons/icon-96.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/icons/icon-48.png">
 <link rel="apple-touch-icon" href="/icons/icon-180.png">
+<link rel="stylesheet" href="/src/styles/main.css">
 <style>
 #preloader{display:none}
 html.csa-intro #preloader{display:grid}
-#transition-curtain{position:fixed;inset:0;z-index:90;display:flex;pointer-events:none;opacity:0}
-#transition-curtain .tc-strip{flex:1 1 20%;height:100%;transform:scaleY(0)}
-html.csa-cover #transition-curtain{opacity:1}
-html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
-#transition-curtain .tc-label{position:absolute;inset:0;display:grid;place-items:center;opacity:0;font:800 clamp(1.2rem,3.5vw,2rem)/1 var(--font-ui,'sans-serif');color:#FAF9F6;pointer-events:none}
+#transition-curtain{position:fixed;inset:0;z-index:90;display:grid;place-items:center;pointer-events:none;visibility:hidden;opacity:0}
+html.csa-cover #transition-curtain{visibility:visible;opacity:1;animation:page-reveal 320ms 60ms ease-in-out forwards}
+@keyframes page-reveal{to{opacity:0;visibility:hidden}}
 #site-header{z-index:60}
 .scroll-locked{overflow:clip}
 .mega-open .mega-panel-card{opacity:1}
 </style>
-<script>try{if(sessionStorage.getItem('csa-nav')){document.documentElement.classList.add('csa-cover')}}catch(e){}</script>
+<script>try{if(sessionStorage.getItem('csa-nav')){sessionStorage.removeItem('csa-nav');if(matchMedia('(prefers-reduced-motion: no-preference)').matches)document.documentElement.classList.add('csa-cover')}}catch(e){}</script>
 <script>try{if(!sessionStorage.getItem('csa-intro') && matchMedia('(prefers-reduced-motion: no-preference)').matches){sessionStorage.setItem('csa-intro','1');document.documentElement.classList.add('csa-intro')}}catch(e){}</script>
 </head>
 <body data-lang="fa" data-page="video" data-slug="dont-destroy-capital" class="has-header">
 <a href="#page-main" class="sr-only focus:not-sr-only focus:fixed focus:z-[130] focus:top-3 focus:start-3 focus:rounded-full focus:bg-navy focus:px-5 focus:py-2.5 focus:text-sm focus:font-bold focus:text-warmwhite">پرش به محتوای اصلی</a>
-<div id="transition-curtain" aria-hidden="true">
-    <div class="tc-strip bg-navy"></div><div class="tc-strip bg-midnight"></div><div class="tc-strip bg-graphite"></div><div class="tc-strip bg-midnight"></div><div class="tc-strip bg-navy"></div>
-    <span class="tc-label" aria-hidden="true"></span>
+<div id="transition-curtain" class="bg-midnight text-warmwhite" aria-hidden="true">
+    <div class="transition-mark"><svg class="arch-mark " width="64" height="64" viewBox="0 0 48 48" fill="none" stroke="currentColor" aria-hidden="true">
+  <path d="M12 42V23a12 12 0 0 1 24 0v19" stroke-width="2" stroke-linecap="round"/>
+  <path d="M19 42V24a5 5 0 0 1 10 0v18" stroke-width="1.44" stroke-linecap="round" opacity=".55"/>
+  <path d="M6 42h36" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="24" cy="5.6" r="2.4" fill="currentColor" stroke="none"/>
+</svg></div>
   </div>
 <div id="preloader" class="fixed inset-0 z-[100] place-items-center overflow-hidden bg-ivory" aria-hidden="true">
     <div class="absolute inset-0 bg-grid opacity-40"></div>
@@ -126,7 +129,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
         <div class="absolute inset-0 bg-noise opacity-60 pointer-events-none"></div>
         <!-- pillar intro -->
         <div class="lg:col-span-4" data-mega-anim>
-          <p class="text-brand">پیلار ۰۱</p>
+          <p class="text-brand">بخش ۰۱</p>
           <h3 class="mt-3 text-[1.35rem] font-extrabold text-ink">مشاوره کسب‌وکار</h3>
           <p class="mt-3 text-sm-body text-inkmute">همراهی اجرایی و مشاوره‌ای در بازاریابی، فروش و مدیریت، بر پایه تجربه‌ای بیست‌ساله در صنعت.</p>
           <div class="mt-6"><a href="/consulting" class="btn-primary btn-sm " >
@@ -198,7 +201,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
         <div class="absolute inset-0 bg-noise opacity-60 pointer-events-none"></div>
         <!-- pillar intro -->
         <div class="lg:col-span-4" data-mega-anim>
-          <p class="text-brand">پیلار ۰۲</p>
+          <p class="text-brand">بخش ۰۲</p>
           <h3 class="mt-3 text-[1.35rem] font-extrabold text-ink">آکادمی آموزشی</h3>
           <p class="mt-3 text-sm-body text-inkmute">دوره‌های کاربردی، ویدئوهای آموزشی و بوت‌کمپ‌ها با رویکرد ساده اما عملگرا.</p>
           <div class="mt-6"><a href="/academy" class="btn-primary btn-sm " >
@@ -270,7 +273,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
         <div class="absolute inset-0 bg-noise opacity-60 pointer-events-none"></div>
         <!-- pillar intro -->
         <div class="lg:col-span-4" data-mega-anim>
-          <p class="text-brand">پیلار ۰۳</p>
+          <p class="text-brand">بخش ۰۳</p>
           <h3 class="mt-3 text-[1.35rem] font-extrabold text-ink">فضای کاری اشتراکی</h3>
           <p class="mt-3 text-sm-body text-inkmute">محیطی حرفه‌ای برای تمرکز، ارتباطات کاری و ساختن ایده‌های بزرگ‌تر.</p>
           <div class="mt-6"><a href="/coworking" class="btn-primary btn-sm " >
@@ -336,7 +339,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
       </div>
     </div>
   </div>
-      <div class="mega-backdrop fixed inset-0 -z-10 hidden bg-midnight/25 backdrop-blur-[2px]" data-mega-backdrop></div>
+      <div class="mega-backdrop pointer-events-none fixed inset-0 -z-10 hidden bg-midnight/10" data-mega-backdrop></div>
     </div>
 
     <div id="mobile-nav" class="fixed inset-0 z-80 hidden" role="dialog" aria-modal="true" aria-label="منو">

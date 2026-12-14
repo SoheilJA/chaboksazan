@@ -3,7 +3,7 @@
  */
 import { icon, sectionHead, pageHero, tbd, archMark } from '../components/ui.js'
 import { accordionMarkup } from '../components/accordion.js'
-import { fieldMarkup } from '../components/forms.js'
+import { faqGroups } from '../data/faqs.js'
 import { urlFor } from '../data/routes.js'
 import { workspaceTypes, facilities, equipment, galleryImages } from '../data/coworking.js'
 import { company } from '../data/company.js'
@@ -46,7 +46,7 @@ export function render({ T, lang }) {
     <div class="shell grid items-center gap-12 lg:grid-cols-12">
       <div class="lg:col-span-6">
         ${sectionHead({ kicker: W.introKicker, index: '۰۰۱', title: W.introTitle, lead: W.introText })}
-        <ul class="mt-8 grid gap-4 sm:grid-cols-3" data-reveal-group>
+        <ul class="mt-8 grid gap-4 sm:grid-cols-3">
           ${W.introPoints.map((p, i) => `
           <li class="card p-5">
             <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-soft text-brand">${icon(['growth', 'users', 'grid'][i], { size: 16 })}</span>
@@ -77,7 +77,7 @@ export function render({ T, lang }) {
     <div class="pointer-events-none absolute -bottom-24 -start-16 text-ink/10">${archMark({ size: 320, stroke: 0.9 })}</div>
     <div class="shell relative">
       ${sectionHead({ kicker: W.conceptKicker, index: '۰۰۲', title: W.conceptTitle, lead: W.conceptText })}
-      <div class="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4" data-reveal-group>
+      <div class="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">
         ${[
           ['منابع', 'wifi', 'اینترنت، چاپ، تجهیزات اداری'],
           ['تمرکز', 'eye', 'محیط آرام و طراحی‌شده برای کار عمیق'],
@@ -98,23 +98,23 @@ export function render({ T, lang }) {
     <div class="shell">
       ${sectionHead({ kicker: W.typesKicker, index: '۰۰۳', title: W.typesTitle, lead: W.typesLead })}
       <div class="mt-12 grid gap-8 lg:grid-cols-12">
-        <div class="space-y-3 lg:col-span-5" role="tablist">
+        <div class="min-w-0 space-y-3 lg:col-span-5" role="tablist" aria-label="${W.typesTitle}" aria-orientation="vertical">
           ${workspaceTypes.map((t, i) => `
-          <button type="button" role="tab" data-space-btn="${t.id}" aria-selected="${i === 0}"
+          <button type="button" role="tab" id="space-tab-${t.id}" aria-controls="space-${t.id}" tabindex="${i ? -1 : 0}" data-space-btn="${t.id}" aria-selected="${i === 0}"
             class="ws-tab group grid w-full grid-cols-[auto_1fr_auto] items-center gap-4 rounded-2xl border p-4 text-start transition-all duration-500 ease-out-expo ${i === 0 ? 'border-navy bg-navy text-warmwhite shadow-card-lg' : 'border-ink/10 bg-ivory/60 hover:border-ink/30'}">
-            <span class="${i === 0 ? 'text-brand-tint' : 'text-brand'}">0${i + 1}</span>
-            <span>
+            <span class="text-brand group-aria-selected:text-brand-tint">0${i + 1}</span>
+            <span class="min-w-0">
               <span class="block text-[0.98rem] font-extrabold">${t[lang].title}</span>
-              <span class="mt-0.5 block truncate text-[0.72rem] ${i === 0 ? 'text-warmwhite/60' : 'text-inkfaint'}">${t[lang].for}</span>
+              <span class="mt-0.5 block text-[0.72rem] text-inkfaint group-aria-selected:text-warmwhite/80">${t[lang].for}</span>
             </span>
-            <span class="grid h-9 w-9 place-items-center rounded-full border ${i === 0 ? 'border-brand bg-brand text-white' : 'border-ink/15 text-ink'} transition-all">${icon('arrow', { size: 14, flip: true })}</span>
+            <span class="grid h-9 w-9 place-items-center rounded-full border border-ink/15 group-aria-selected:border-brand group-aria-selected:bg-brand group-aria-selected:text-white">${icon('arrow', { size: 14, flip: true })}</span>
           </button>`).join('')}
           <p class="pt-1 text-[0.72rem] text-inkfaint">${W.typesHint}</p>
         </div>
         <div class="lg:col-span-7">
-          <div class="ws-stage card relative min-h-[24rem] overflow-hidden md:min-h-[26rem]">
+          <div class="ws-stage card grid min-h-[24rem] overflow-hidden md:min-h-[26rem] lg:h-full">
             ${workspaceTypes.map((t, i) => `
-            <div class="ws-panel absolute inset-0 ${i === 0 ? 'is-active' : 'invisible'}" data-space-panel="${t.id}" ${i === 0 ? '' : 'aria-hidden="true"'}>
+            <div id="space-${t.id}" role="tabpanel" aria-labelledby="space-tab-${t.id}" class="ws-panel relative col-start-1 row-start-1 min-w-0 ${i === 0 ? 'is-active' : 'invisible'}" data-space-panel="${t.id}" ${i === 0 ? '' : 'aria-hidden="true"'}>
               <figure class="absolute inset-0"><img src="${t.image}" alt="${t[lang].title}" loading="lazy" class="h-full w-full object-cover"></figure>
               <div class="absolute inset-0" style="background-image:linear-gradient(to top, rgba(16,29,42,.92), rgba(16,29,42,.4), transparent)"></div>
               <div class="relative flex h-full flex-col justify-end p-7 md:p-9">
@@ -140,9 +140,9 @@ export function render({ T, lang }) {
   <section class="section bg-ivory" id="gallery">
     <div class="shell">
       ${sectionHead({ kicker: W.galleryKicker, index: '۰۰۴', title: W.galleryTitle })}
-      <div class="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4" data-reveal-group>
+      <div class="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
         ${galleryImages.map((g, i) => `
-        <figure class="media-frame group relative ${i === 0 ? 'col-span-2 aspect-[4/3] md:row-span-2 md:aspect-auto md:h-full' : 'aspect-square'}" data-cursor="${T.common.explore}">
+        <figure class="media-frame group relative ${i === 0 ? 'col-span-2 aspect-[4/3] md:row-span-2 md:aspect-auto md:h-full' : i === galleryImages.length - 1 ? 'col-span-2 aspect-[2/1]' : 'aspect-square'}">
           <img src="${g.src}" alt="${g.alt[lang]}" loading="lazy" class="img-zoom">
         </figure>`).join('')}
       </div>
@@ -156,12 +156,12 @@ export function render({ T, lang }) {
   <section class="section bg-warmwhite" id="facilities">
     <div class="shell">
       ${sectionHead({ kicker: W.facilitiesKicker, index: '۰۰۵', title: W.facilitiesTitle, lead: W.facilitiesLead })}
-      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-reveal-group>
+      <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         ${facilities.map((f) => `
-        <div class="card group p-6 transition-all duration-500 hover:-translate-y-1 hover:shadow-card-lg">
-          <span class="grid h-12 w-12 place-items-center rounded-2xl bg-brand-soft text-brand transition-colors group-hover:bg-brand group-hover:text-white">${icon(f.icon, { size: 19 })}</span>
-          <h3 class="mt-4 text-[0.92rem] font-extrabold text-ink">${f[lang].title}</h3>
-          <p class="mt-2 text-[0.78rem] leading-relaxed text-inkmute">${f[lang].desc}</p>
+        <div class="card grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 p-5 sm:block sm:p-6">
+          <span class="row-span-2 grid h-11 w-11 place-items-center rounded-2xl bg-brand-soft text-brand">${icon(f.icon, { size: 19 })}</span>
+          <h3 class="text-[0.95rem] font-extrabold text-ink sm:mt-4">${f[lang].title}</h3>
+          <p class="text-[0.83rem] leading-relaxed text-inkmute sm:mt-2">${f[lang].desc}</p>
         </div>`).join('')}
       </div>
 
@@ -174,10 +174,10 @@ export function render({ T, lang }) {
           </p>
         </div>
         <div class="lg:col-span-7">
-          <div class="grid grid-cols-2 gap-3 sm:grid-cols-3" data-reveal-group>
+          <div class="grid grid-cols-2 gap-4 sm:grid-cols-3">
             ${equipment.map((e) => `
-            <div class="flex items-center gap-3 rounded-xl border border-ink/10 bg-ivory/60 px-4 py-3.5">
-              <span class="text-brand">${icon(e.icon, { size: 16 })}</span>
+            <div class="flex items-center gap-x-3 rounded-xl border border-ink/10 bg-ivory/60 px-3 py-4 sm:px-4">
+              <span class="shrink-0 text-brand">${icon(e.icon, { size: 16 })}</span>
               <span class="text-[0.8rem] font-bold text-inkmute">${e[lang].title}</span>
             </div>`).join('')}
           </div>
@@ -212,12 +212,12 @@ export function render({ T, lang }) {
   <section class="section bg-warmwhite" id="process">
     <div class="shell">
       ${sectionHead({ kicker: W.processKicker, index: '۰۰۸', title: W.processTitle, lead: W.processLead })}
-      <ol class="mt-12 grid gap-4 md:grid-cols-4" data-reveal-group>
+      <ol class="mt-12 grid gap-4 md:grid-cols-4">
         ${W.processSteps.map((s, i) => `
-        <li class="card relative overflow-hidden p-6">
-          <span class="index-numeral absolute -top-2 end-3 text-[3.2rem]">${String(i + 1).padStart(2, '0')}</span>
-          <h3 class="relative mt-6 text-[0.95rem] font-extrabold text-ink">${s.title}</h3>
-          <p class="relative mt-2 text-[0.79rem] leading-relaxed text-inkmute">${s.desc}</p>
+        <li class="card p-6">
+          <span class="index-numeral block text-end text-[2.6rem]">${String(i + 1).padStart(2, '0')}</span>
+          <h3 class="mt-4 text-[0.95rem] font-extrabold text-ink">${s.title}</h3>
+          <p class="mt-2 text-[0.79rem] leading-relaxed text-inkmute">${s.desc}</p>
         </li>`).join('')}
       </ol>
       <p class="mt-6 flex items-center gap-2 text-[0.74rem] text-inkfaint">${icon('spark', { size: 13, cls: 'text-brand' })}${W.processNote}</p>
@@ -264,7 +264,9 @@ export function render({ T, lang }) {
         ${sectionHead({ kicker: W.faqKicker, index: '۰۱۰', title: W.faqTitle })}
         <a href="${urlFor('faq', lang)}" class="btn-outline btn-sm mt-6">${T.faqPage.moreCta}</a>
       </div>
-      <div class="lg:col-span-8" id="coworking-faq-mount" data-reveal="up"></div>
+      <div class="lg:col-span-8">
+        ${accordionMarkup(faqGroups.find(g => g.id === 'coworking').items.slice(0, 4).map(item => item[lang]), { id: 'coworking-faq', firstOpen: true })}
+      </div>
     </div>
   </section>
 
@@ -277,8 +279,9 @@ export function render({ T, lang }) {
         <div class="lg:col-span-4">
           ${sectionHead({ kicker: W.requestKicker, index: '۰۱۱', title: W.requestTitle, dark: true })}
           <p class="lead-text mt-6">${W.requestLead}</p>
+          <a href="tel:${company.contact.phoneRaw}" class="btn-outline-light mt-5">${icon('phone', { size: 16 })}<span class="ltr-num">${company.contact.phoneDisplay}</span></a>
         </div>
-        <div class="lg:col-span-8" data-reveal="up">
+        <div class="min-w-0 lg:col-span-8">
           <div class="card p-7 text-ink md:p-9" data-form-scope>
             <form data-form id="coworking-reservation-form">
               <div class="grid gap-5 md:grid-cols-2">
@@ -347,25 +350,15 @@ export function render({ T, lang }) {
   </main>`
 }
 
-export function init({ T, lang }) {
-  /* FAQ mount */
-  import('../data/faqs.js').then(({ faqGroups }) => {
-    const mount = document.getElementById('coworking-faq-mount')
-    if (!mount) return
-    const group = faqGroups.find((g) => g.id === 'coworking')
-    import('../components/accordion.js').then(({ accordionMarkup, initAccordions }) => {
-      mount.innerHTML = accordionMarkup(group.items.slice(0, 4).map((i) => i[lang]), { id: 'coworking-faq', firstOpen: true })
-      initAccordions(mount)
-    })
-  })
-
+export function init() {
   /* Workspace explorer */
   const tabs = document.querySelectorAll('[data-space-btn]')
   const panels = document.querySelectorAll('[data-space-panel]')
-  const setActive = (id, animate = true) => {
+  const setActive = (id) => {
     tabs.forEach((t) => {
       const on = t.dataset.spaceBtn === id
       t.setAttribute('aria-selected', String(on))
+      t.tabIndex = on ? 0 : -1
       t.classList.toggle('border-navy', on)
       t.classList.toggle('bg-navy', on)
       t.classList.toggle('text-warmwhite', on)
@@ -378,13 +371,17 @@ export function init({ T, lang }) {
       p.classList.toggle('invisible', !on)
       p.classList.toggle('is-active', on)
       p.setAttribute('aria-hidden', String(!on))
-      if (on && animate) {
-        import('../core/motion.js').then(({ gsap }) => {
-          gsap.fromTo(p, { opacity: 0, scale: 1.03 }, { opacity: 1, scale: 1, duration: 0.65, ease: 'power3.out' })
-        })
-      }
     })
   }
-  tabs.forEach((t) => t.addEventListener('click', () => setActive(t.dataset.spaceBtn)))
-  if (tabs.length) setActive(workspaceTypes[0].id, false)
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => setActive(tab.dataset.spaceBtn))
+    tab.addEventListener('keydown', (event) => {
+      const next = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 }[event.key]
+      if (next === undefined) return
+      event.preventDefault()
+      const target = tabs[(next + tabs.length) % tabs.length]
+      setActive(target.dataset.spaceBtn)
+      target.focus()
+    })
+  })
 }

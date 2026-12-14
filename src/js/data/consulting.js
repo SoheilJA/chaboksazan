@@ -155,33 +155,33 @@ export const consultingServices = [
 export const consultingProcess = [
   {
     id: 'discover',
-    fa: { title: 'شناخت و ارزیابی', short: 'شناخت', desc: 'گفت‌وگوی عمیق با مدیران و تیم، جمع‌آوری داده‌های کلیدی و درک وضعیت واقعی سازمان — پیش از هر قضاوت.' },
-    en: { title: 'Discovery & assessment', short: 'Discovery', desc: 'Deep conversations with managers and the team, gathering key data and understanding the real state of the organization — before any judgment.' },
+    fa: { title: 'شناخت کسب‌وکار', short: 'شناخت', desc: 'با گفت‌وگو و بررسی اطلاعات پایه، اهداف، شرایط فعلی و چالش‌هایی را که با آن روبه‌رو هستید روشن می‌کنیم.' },
+    en: { title: 'Understand the business', short: 'Understand', desc: 'Through conversations and an initial review of available information, clarify your goals, current situation and challenges.' },
   },
   {
     id: 'analyze',
-    fa: { title: 'تحلیل وضعیت موجود', short: 'تحلیل', desc: 'تحلیل ساختار، فرایندها و اعداد؛ یافتن ریشه‌های اصلی چالش‌ها به‌جای نشانه‌روی نشانه‌ها.' },
-    en: { title: 'Situation analysis', short: 'Analysis', desc: 'Analyzing structure, processes and numbers; finding the true roots of challenges instead of treating symptoms.' },
+    fa: { title: 'تشخیص مسئله‌های اصلی', short: 'تشخیص', desc: 'ساختار، فرایندها و نتایج را بررسی می‌کنیم تا ریشهٔ مسئله‌ها از نشانه‌های ظاهری جدا شود.' },
+    en: { title: 'Identify the core issues', short: 'Diagnose', desc: 'Review the organization’s structure, processes and results to distinguish root causes from visible symptoms.' },
+  },
+  {
+    id: 'prioritize',
+    fa: { title: 'تعیین هدف و اولویت‌ها', short: 'اولویت', desc: 'با توافق بر نتیجهٔ مورد انتظار، مهم‌ترین اقدام‌ها را مشخص می‌کنیم تا منابع صرف اولویت‌های واقعی شوند.' },
+    en: { title: 'Set goals and priorities', short: 'Prioritize', desc: 'Agree on the outcomes that matter and prioritize the actions that make the best use of available resources.' },
   },
   {
     id: 'design',
-    fa: { title: 'تدوین راهکار', short: 'راهکار', desc: 'طراحی راهکارهای عملی و اجراپذیر متناسب با واقعیت سازمان؛ ساده اما ساختاریافته.' },
-    en: { title: 'Solution design', short: 'Solution', desc: 'Designing practical, executable solutions fitted to the organization’s reality — simple yet structured.' },
-  },
-  {
-    id: 'plan',
-    fa: { title: 'طراحی ساختار و برنامه اجرا', short: 'برنامه', desc: 'تبدیل راهکار به برنامهٔ گام‌به‌گام با مسئول، زمان و شاخص روشن برای هر اقدام.' },
-    en: { title: 'Structure & execution plan', short: 'Plan', desc: 'Turning the solution into a step-by-step program with a clear owner, timeline and metric for every action.' },
+    fa: { title: 'طراحی راهکار اجرایی', short: 'راهکار', desc: 'راهکاری متناسب با شرایط سازمان طراحی می‌کنیم و اقدام‌ها، مسئولیت‌ها و معیارهای سنجش را روشن می‌سازیم.' },
+    en: { title: 'Design an actionable solution', short: 'Design', desc: 'Shape a solution for the organization’s situation, with clear actions, responsibilities and measures of success.' },
   },
   {
     id: 'implement',
-    fa: { title: 'پیاده‌سازی', short: 'اجرا', desc: 'استقرار تغییرات در قالب همراهی اجرایی؛ آموزش تیم، اصلاح مسیر و ماندن کنار شما تا نتیجه.' },
-    en: { title: 'Implementation', short: 'Execute', desc: 'Embedding change through hands-on partnership: team training, course correction and staying beside you to the result.' },
+    fa: { title: 'اجرا و همراهی با تیم', short: 'اجرا', desc: 'اقدام‌های توافق‌شده را با مشارکت تیم پیش می‌بریم، تجربهٔ اجرا را بررسی می‌کنیم و در صورت نیاز مسیر را اصلاح می‌کنیم.' },
+    en: { title: 'Implement with the team', short: 'Implement', desc: 'Move agreed actions forward with the team, review how implementation is going and adjust the approach when needed.' },
   },
   {
-    id: 'improve',
-    fa: { title: 'ارزیابی و بهبود', short: 'بهبود', desc: 'سنجش نتایج با شاخص‌های تعریف‌شده و بهبود مستمر سیستم؛ چون رشد، مقصد نیست، عادت است.' },
-    en: { title: 'Evaluation & improvement', short: 'Improve', desc: 'Measuring outcomes against defined metrics and continuously improving the system — because growth is a habit, not a destination.' },
+    id: 'measure',
+    fa: { title: 'سنجش نتیجه و اصلاح', short: 'سنجش', desc: 'نتیجه‌ها را با معیارهای توافق‌شده می‌سنجیم و بر پایهٔ آنچه آموخته‌ایم، اقدام‌های بعدی را اصلاح می‌کنیم.' },
+    en: { title: 'Measure and refine', short: 'Measure', desc: 'Measure outcomes against agreed criteria and refine the next actions based on what the results show.' },
   },
 ]
 

@@ -135,7 +135,7 @@ export function renderHeader({ T, lang, page, slug }) {
       ${megaPanel('consulting', T, lang)}
       ${megaPanel('academy', T, lang)}
       ${megaPanel('coworking', T, lang)}
-      <div class="mega-backdrop fixed inset-0 -z-10 hidden bg-midnight/25 backdrop-blur-[2px]" data-mega-backdrop></div>
+      <div class="mega-backdrop pointer-events-none fixed inset-0 -z-10 hidden bg-midnight/10" data-mega-backdrop></div>
     </div>
 
     ${renderMobileNav({ T, lang, page, slug })}

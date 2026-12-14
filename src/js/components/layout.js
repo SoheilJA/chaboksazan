@@ -9,10 +9,8 @@ import { company } from '../data/company.js'
 import { archMark } from './ui.js'
 
 function curtainMarkup() {
-  const strips = ['bg-navy', 'bg-midnight', 'bg-graphite', 'bg-midnight', 'bg-navy']
-  return `<div id="transition-curtain" aria-hidden="true">
-    ${strips.map((s) => `<div class="tc-strip ${s}"></div>`).join('')}
-    <span class="tc-label" aria-hidden="true"></span>
+  return `<div id="transition-curtain" class="bg-midnight text-warmwhite" aria-hidden="true">
+    <div class="transition-mark">${archMark({ size: 64, stroke: 2 })}</div>
   </div>`
 }
 
@@ -87,19 +85,18 @@ export function renderLayout({ lang, T, page, slug, body, meta, jsonld = [], chr
 <link rel="icon" type="image/png" sizes="96x96" href="/icons/icon-96.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/icons/icon-48.png">
 <link rel="apple-touch-icon" href="/icons/icon-180.png">
+<link rel="stylesheet" href="/src/styles/main.css">
 <style>
 #preloader{display:none}
 html.csa-intro #preloader{display:grid}
-#transition-curtain{position:fixed;inset:0;z-index:90;display:flex;pointer-events:none;opacity:0}
-#transition-curtain .tc-strip{flex:1 1 20%;height:100%;transform:scaleY(0)}
-html.csa-cover #transition-curtain{opacity:1}
-html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
-#transition-curtain .tc-label{position:absolute;inset:0;display:grid;place-items:center;opacity:0;font:800 clamp(1.2rem,3.5vw,2rem)/1 var(--font-ui,'sans-serif');color:#FAF9F6;pointer-events:none}
+#transition-curtain{position:fixed;inset:0;z-index:90;display:grid;place-items:center;pointer-events:none;visibility:hidden;opacity:0}
+html.csa-cover #transition-curtain{visibility:visible;opacity:1;animation:page-reveal 320ms 60ms ease-in-out forwards}
+@keyframes page-reveal{to{opacity:0;visibility:hidden}}
 #site-header{z-index:60}
 .scroll-locked{overflow:clip}
 .mega-open .mega-panel-card{opacity:1}
 </style>
-<script>try{if(sessionStorage.getItem('csa-nav')){document.documentElement.classList.add('csa-cover')}}catch(e){}</script>
+<script>try{if(sessionStorage.getItem('csa-nav')){sessionStorage.removeItem('csa-nav');if(matchMedia('(prefers-reduced-motion: no-preference)').matches)document.documentElement.classList.add('csa-cover')}}catch(e){}</script>
 ${isSite ? `<script>try{if(!sessionStorage.getItem('csa-intro') && matchMedia('(prefers-reduced-motion: no-preference)').matches){sessionStorage.setItem('csa-intro','1');document.documentElement.classList.add('csa-intro')}}catch(e){}</script>` : ''}
 </head>
 <body data-lang="${lang}" data-page="${page}"${slug ? ` data-slug="${slug}"` : ''} class="${isSite ? 'has-header' : ''}">
@@ -108,7 +105,7 @@ ${curtainMarkup()}
 ${isSite ? preloaderMarkup(T) : ''}
 ${isSite ? renderHeader({ T, lang, page, slug }) : ''}
 ${body}
-${isSite && page !== 'home' ? renderPreFooter({ T, lang, page, slug }) : ''}
+${isSite && page !== 'home' && page !== 'coworking' ? renderPreFooter({ T, lang, page, slug }) : ''}
 ${isSite ? renderFooter({ T, lang, page, slug }) : ''}
 <script type="application/ld+json">${JSON.stringify(allJsonLd).replace(/</g, '\\u003c')}</script>
 <script type="module" src="/src/js/main.js"></script>

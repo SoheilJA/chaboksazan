@@ -60,7 +60,7 @@ export const en = {
 
   mega: {
     consulting: {
-      label: 'Pillar 01',
+      label: 'Service 01',
       title: 'Business Consulting',
       desc: 'Hands-on and advisory partnership in marketing, sales and management, built on twenty years of industry experience.',
       links: [
@@ -74,7 +74,7 @@ export const en = {
       imageAlt: 'Strategy analysis session',
     },
     academy: {
-      label: 'Pillar 02',
+      label: 'Service 02',
       title: 'The Academy',
       desc: 'Applied courses, recorded video lessons and bootcamps — simple, but built for action.',
       links: [
@@ -88,7 +88,7 @@ export const en = {
       imageAlt: 'Academy training classroom',
     },
     coworking: {
-      label: 'Pillar 03',
+      label: 'Service 03',
       title: 'Coworking Space',
       desc: 'A professional environment for focus, meaningful connections and building bigger ideas.',
       links: [
@@ -238,7 +238,7 @@ export const en = {
     heroCtaSecondary: 'Explore the ecosystem',
     heroStat1: 'years of executive & operational experience',
     heroStat2: 'years of formal partnership with businesses',
-    heroStat3: 'specialized pillars in one ecosystem',
+    heroStat3: 'specialized services in one company',
     heroImageAlt: 'Modern office interior with natural light',
     heroMicroTitle: 'CHAABOK SAZAN ARKA',
     scrollHint: 'Scroll to explore',
@@ -253,35 +253,35 @@ export const en = {
     brandPill2: 'Simple yet growth-generating',
     brandPill3: 'Simple yet structured',
 
-    pillarsKicker: '002 — Three pillars',
-    pillarsTitle: 'One ecosystem, three growth paths',
-    pillarsLead: 'Consulting, education and workspace are the three sides of a single system — each complete on its own, and together forming the growth cycle of a business.',
+    pillarsKicker: '002 — Three services',
+    pillarsTitle: 'Three ways to support business growth',
+    pillarsLead: 'Consulting helps solve business challenges, education builds skills, and coworking offers room to focus and collaborate. Each is a distinct service you can use as needed.',
     pillarsExplore: 'Explore',
-    pillarsNote: 'Each pillar is a standalone experience with its own visual identity.',
+    pillarsNote: 'Select a service to see what it offers.',
 
-    consultingKicker: 'Pillar 01 — Consulting',
+    consultingKicker: 'Service 01 — Consulting',
     consultingTitle: 'The right structure is where growth starts',
     consultingText: 'In business consulting sessions — in person in Mashhad, or online anywhere — your challenges are examined so you can move toward sustainable growth with better decisions, a clearer path and no wasted budget.',
     consultingPoints: ['Expert consulting in marketing, sales & management', 'In-person, online & hybrid sessions for partners', 'Two modes: hands-on operational & advisory'],
     consultingCta: 'The consulting path',
 
-    academyKicker: 'Pillar 02 — Academy',
+    academyKicker: 'Service 02 — Academy',
     academyTitle: 'Learning you will execute in your business tomorrow',
     academyText: 'The Arka Academy turns management, sales and finance skills from knowledge into action — through applied courses, a recorded video library and intensive programs.',
     academyPoints: ['Comprehensive courses with certified credentials', 'Offline learning through recorded content', 'Hands-on bootcamps and workshops'],
     academyCta: 'The academy path',
 
-    coworkingKicker: 'Pillar 03 — Coworking',
+    coworkingKicker: 'Service 03 — Coworking',
     coworkingTitle: 'A space for focus, connection and bigger ideas',
     coworkingText: 'The Arka coworking space is a professional environment for daily work, meetings and educational events — where networking is simply part of the routine.',
     coworkingPoints: ['A calm, professional work environment', 'Facilities and office amenities', 'A community of business builders'],
     coworkingCta: 'The workspace path',
 
-    ecosystemKicker: '003 — Ecosystem architecture',
-    ecosystemTitle: 'How the three pillars work together',
-    ecosystemLead: 'Hover over each pillar to see how it connects to the rest of the ecosystem. This map shows the real relationships between our services.',
+    ecosystemKicker: '003 — How our services connect',
+    ecosystemTitle: 'How can these three services support each other?',
+    ecosystemLead: 'Consulting, education and coworking each serve a different purpose and can complement one another when useful. Select a service to see its role.',
     ecosystemCenter: 'Chabok Sazan Arka',
-    ecosystemHint: 'Click a pillar for details',
+    ecosystemHint: 'Select a service to see details.',
 
     approachKicker: '004 — Our approach',
     approachTitle: 'Simple yet actionable; simple yet structured',
@@ -295,10 +295,10 @@ export const en = {
       { title: 'True results-orientation', desc: 'We aim for results that last — not metrics that merely look good in reports.' },
     ],
 
-    processKicker: '005 — Organizational development',
-    processTitle: 'Development is designed step by step',
-    processLead: 'Our proposed six-step model for partnering with organizations — from deep discovery to continuous improvement.',
-    processNote: 'This model is an illustrative framework; in every engagement it is redesigned around your specific situation.',
+    processKicker: '005 — Organizational development process',
+    processTitle: 'Organizational development in six steps',
+    processLead: 'From understanding the current situation and setting priorities to implementing solutions and measuring results.',
+    processNote: 'These steps are a general framework; their order and detail are tailored to each organization.',
 
     featuredEduKicker: '006 — From the academy',
     featuredEduTitle: 'Training that changes trajectories',
@@ -338,7 +338,7 @@ export const en = {
   },
 
   consulting: {
-    heroKicker: 'Pillar 01 — Business consulting',
+    heroKicker: 'Service 01 — Business consulting',
     heroTitle: 'To grow an organization, you must first understand its structure.',
     heroLead: 'Before any recommendation, we get to know the real state of your business — then design practical, executable solutions for structure, performance and sustainable growth.',
     heroCta: 'Book a consultation',
@@ -454,7 +454,7 @@ export const en = {
   },
 
   academy: {
-    heroKicker: 'Pillar 02 — The Academy',
+    heroKicker: 'Service 02 — The Academy',
     heroTitle: 'Learning for execution — not just for knowing.',
     heroLead: 'The Chabok Sazan Arka Academy builds training you will execute in your business the very next day: comprehensive courses, recorded videos and intensive bootcamps — simple, but made for action.',
     heroCta: 'Browse courses',
@@ -626,7 +626,7 @@ export const en = {
   },
 
   coworking: {
-    heroKicker: 'Pillar 03 — Coworking space',
+    heroKicker: 'Service 03 — Coworking space',
     heroTitle: 'A space for focus, connection and bigger ideas.',
     heroLead: 'The Chabok Sazan Arka coworking space in Mashhad — a professional environment for daily work, meetings and educational events, next door to the academy and the consulting team.',
     heroCta: 'Reservation inquiry',
@@ -720,7 +720,7 @@ export const en = {
 
     introKicker: 'The company',
     introTitle: 'An organizational consulting firm and business academy',
-    introP1: 'Chabok Sazan Arka serves businesses through consulting and training — with a focus on marketing, sales and management. Formal activity began in 2019; today the company is organized into three pillars: consulting, the academy, and the coworking space.',
+    introP1: 'Chabok Sazan Arka serves businesses through consulting and training — with a focus on marketing, sales and management. Formal activity began in 2019; today it offers three services: consulting, the academy and coworking.',
     introP2: 'What makes us distinct is the direct bond between knowledge and practice: the experience passed on in courses comes from real consulting projects, and our consulting solutions are transferred to organizational teams with an educational mindset.',
     introCta: 'Explore the Arka ecosystem',
 
@@ -748,9 +748,9 @@ export const en = {
     approachText: 'We stay with you from the very beginning of the path. That partnership takes two main shapes: operational — where our team remains beside yours — and advisory, where we carry the thinking and the review. The choice depends on the depth of your need and your organization’s readiness for change.',
     approachCta: 'Consulting methodology',
 
-    pillarsKicker: 'Three pillars',
-    pillarsTitle: 'One company, three specialized experiences',
-    pillarsLead: 'See each pillar’s dedicated page for the full story.',
+    pillarsKicker: 'Three services',
+    pillarsTitle: 'One company, three areas of expertise',
+    pillarsLead: 'Visit each service page to learn what it offers.',
 
     capabilitiesKicker: 'Capabilities',
     capabilitiesTitle: 'The capacities we bring to work',

@@ -20,26 +20,29 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/icons/icon-96.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/icons/icon-48.png">
 <link rel="apple-touch-icon" href="/icons/icon-180.png">
+<link rel="stylesheet" href="/src/styles/main.css">
 <style>
 #preloader{display:none}
 html.csa-intro #preloader{display:grid}
-#transition-curtain{position:fixed;inset:0;z-index:90;display:flex;pointer-events:none;opacity:0}
-#transition-curtain .tc-strip{flex:1 1 20%;height:100%;transform:scaleY(0)}
-html.csa-cover #transition-curtain{opacity:1}
-html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
-#transition-curtain .tc-label{position:absolute;inset:0;display:grid;place-items:center;opacity:0;font:800 clamp(1.2rem,3.5vw,2rem)/1 var(--font-ui,'sans-serif');color:#FAF9F6;pointer-events:none}
+#transition-curtain{position:fixed;inset:0;z-index:90;display:grid;place-items:center;pointer-events:none;visibility:hidden;opacity:0}
+html.csa-cover #transition-curtain{visibility:visible;opacity:1;animation:page-reveal 320ms 60ms ease-in-out forwards}
+@keyframes page-reveal{to{opacity:0;visibility:hidden}}
 #site-header{z-index:60}
 .scroll-locked{overflow:clip}
 .mega-open .mega-panel-card{opacity:1}
 </style>
-<script>try{if(sessionStorage.getItem('csa-nav')){document.documentElement.classList.add('csa-cover')}}catch(e){}</script>
+<script>try{if(sessionStorage.getItem('csa-nav')){sessionStorage.removeItem('csa-nav');if(matchMedia('(prefers-reduced-motion: no-preference)').matches)document.documentElement.classList.add('csa-cover')}}catch(e){}</script>
 <script>try{if(!sessionStorage.getItem('csa-intro') && matchMedia('(prefers-reduced-motion: no-preference)').matches){sessionStorage.setItem('csa-intro','1');document.documentElement.classList.add('csa-intro')}}catch(e){}</script>
 </head>
 <body data-lang="fa" data-page="home" class="has-header">
 <a href="#page-main" class="sr-only focus:not-sr-only focus:fixed focus:z-[130] focus:top-3 focus:start-3 focus:rounded-full focus:bg-navy focus:px-5 focus:py-2.5 focus:text-sm focus:font-bold focus:text-warmwhite">پرش به محتوای اصلی</a>
-<div id="transition-curtain" aria-hidden="true">
-    <div class="tc-strip bg-navy"></div><div class="tc-strip bg-midnight"></div><div class="tc-strip bg-graphite"></div><div class="tc-strip bg-midnight"></div><div class="tc-strip bg-navy"></div>
-    <span class="tc-label" aria-hidden="true"></span>
+<div id="transition-curtain" class="bg-midnight text-warmwhite" aria-hidden="true">
+    <div class="transition-mark"><svg class="arch-mark " width="64" height="64" viewBox="0 0 48 48" fill="none" stroke="currentColor" aria-hidden="true">
+  <path d="M12 42V23a12 12 0 0 1 24 0v19" stroke-width="2" stroke-linecap="round"/>
+  <path d="M19 42V24a5 5 0 0 1 10 0v18" stroke-width="1.44" stroke-linecap="round" opacity=".55"/>
+  <path d="M6 42h36" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="24" cy="5.6" r="2.4" fill="currentColor" stroke="none"/>
+</svg></div>
   </div>
 <div id="preloader" class="fixed inset-0 z-[100] place-items-center overflow-hidden bg-ivory" aria-hidden="true">
     <div class="absolute inset-0 bg-grid opacity-40"></div>
@@ -126,7 +129,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
         <div class="absolute inset-0 bg-noise opacity-60 pointer-events-none"></div>
         <!-- pillar intro -->
         <div class="lg:col-span-4" data-mega-anim>
-          <p class="text-brand">پیلار ۰۱</p>
+          <p class="text-brand">بخش ۰۱</p>
           <h3 class="mt-3 text-[1.35rem] font-extrabold text-ink">مشاوره کسب‌وکار</h3>
           <p class="mt-3 text-sm-body text-inkmute">همراهی اجرایی و مشاوره‌ای در بازاریابی، فروش و مدیریت، بر پایه تجربه‌ای بیست‌ساله در صنعت.</p>
           <div class="mt-6"><a href="/consulting" class="btn-primary btn-sm " >
@@ -198,7 +201,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
         <div class="absolute inset-0 bg-noise opacity-60 pointer-events-none"></div>
         <!-- pillar intro -->
         <div class="lg:col-span-4" data-mega-anim>
-          <p class="text-brand">پیلار ۰۲</p>
+          <p class="text-brand">بخش ۰۲</p>
           <h3 class="mt-3 text-[1.35rem] font-extrabold text-ink">آکادمی آموزشی</h3>
           <p class="mt-3 text-sm-body text-inkmute">دوره‌های کاربردی، ویدئوهای آموزشی و بوت‌کمپ‌ها با رویکرد ساده اما عملگرا.</p>
           <div class="mt-6"><a href="/academy" class="btn-primary btn-sm " >
@@ -270,7 +273,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
         <div class="absolute inset-0 bg-noise opacity-60 pointer-events-none"></div>
         <!-- pillar intro -->
         <div class="lg:col-span-4" data-mega-anim>
-          <p class="text-brand">پیلار ۰۳</p>
+          <p class="text-brand">بخش ۰۳</p>
           <h3 class="mt-3 text-[1.35rem] font-extrabold text-ink">فضای کاری اشتراکی</h3>
           <p class="mt-3 text-sm-body text-inkmute">محیطی حرفه‌ای برای تمرکز، ارتباطات کاری و ساختن ایده‌های بزرگ‌تر.</p>
           <div class="mt-6"><a href="/coworking" class="btn-primary btn-sm " >
@@ -336,7 +339,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
       </div>
     </div>
   </div>
-      <div class="mega-backdrop fixed inset-0 -z-10 hidden bg-midnight/25 backdrop-blur-[2px]" data-mega-backdrop></div>
+      <div class="mega-backdrop pointer-events-none fixed inset-0 -z-10 hidden bg-midnight/10" data-mega-backdrop></div>
     </div>
 
     <div id="mobile-nav" class="fixed inset-0 z-80 hidden" role="dialog" aria-modal="true" aria-label="منو">
@@ -491,7 +494,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
               <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-brand-tint"></span>فضای کاری</li>
             </ul>
             <a href="#ecosystem" class="mt-4 inline-flex items-center gap-1.5 text-[0.72rem] font-bold text-brand-tint transition-colors hover:text-white" data-no-transition>
-              برای جزئیات روی هر پیلار کلیک کنید
+              برای دیدن جزئیات، روی هر بخش بزنید.
               <svg class="ui-icon icon-rtl-flip " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg>
             </a>
           </div>
@@ -563,10 +566,10 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
       <header class="section-head max-w-3xl  ">
     <div class="kicker-row mb-5" data-reveal="up">
       <span class="kicker-rule"></span>
-      <span class="text-[0.78rem] font-bold">۰۰۲ — سه پیلار</span>
+      <span class="text-[0.78rem] font-bold">۰۰۲ — سه بخش اصلی</span>
     </div>
-    <h2 class="statement text-display-lg text-ink" data-reveal-lines>یک اکوسیستم، سه مسیر رشد</h2>
-    <p class="lead-text mt-5">مشاوره، آموزش و فضای کاری سه ضلع یک نظام واحد هستند؛ هر یک مستقل و کامل، و در کنار هم چرخه رشد کسب‌وکار را می‌سازند.</p>
+    <h2 class="statement text-display-lg text-ink" data-reveal-lines>سه مسیر مکمل برای رشد کسب‌وکار</h2>
+    <p class="lead-text mt-5">مشاوره برای حل چالش‌ها، آموزش برای تقویت مهارت‌ها و فضای کاری برای تمرکز و همکاری؛ هر کدام خدمتی جداگانه‌اند و می‌توانند متناسب با نیاز شما به کار بیایند.</p>
   </header>
       <div class="mt-14 grid gap-10 lg:grid-cols-12" data-pillars>
         <div class="lg:col-span-5">
@@ -603,7 +606,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
               <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-ink/15 text-ink transition-all duration-500 ease-out-expo" data-pillar-arrow><svg class="ui-icon icon-rtl-flip " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg></span>
             </button>
           </div>
-          <p class="mt-5 text-[0.72rem] text-inkfaint">هر پیلار تجربه‌ای مستقل با هویت بصری خود دارد.</p>
+          <p class="mt-5 text-[0.72rem] text-inkfaint">برای دیدن خدمات هر بخش، نام آن را انتخاب کنید.</p>
         </div>
         <div class="lg:col-span-7">
           <div class="pillar-stage relative min-h-[26rem] overflow-hidden rounded-arch border border-ink/10 bg-stone shadow-card-lg md:min-h-[30rem]">
@@ -611,7 +614,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
                 <figure class="absolute inset-0"><img src="/images/pillar-consulting.webp" alt="جلسه تحلیل استراتژی کسب‌وکار" loading="lazy" class="h-full w-full object-cover"></figure>
                 <div class="absolute inset-0" style="background-image:linear-gradient(to top, rgba(16,29,42,.92), rgba(16,29,42,.45), rgba(16,29,42,.1))"></div>
                 <div class="relative flex h-full flex-col justify-end p-7 md:p-10">
-                  <p class="kicker-index">پیلار ۰۱</p>
+                  <p class="kicker-index">بخش ۰۱</p>
                   <h3 class="statement mt-3 max-w-md text-[1.4rem] font-extrabold text-warmwhite md:text-[1.65rem]">ساختار درست، نقطه آغاز رشد</h3>
                   <p class="mt-3.5 max-w-lg text-[0.86rem] leading-relaxed text-warmwhite/75">در جلسات مشاوره کسب‌وکار — حضوری در مشهد یا آنلاین — چالش‌های شما بررسی می‌شود تا با تصمیم‌گیری بهتر، مسیر روشن‌تر و جلوگیری از هدررفت بودجه، به سمت رشد پایدار حرکت کنید.</p>
                   <ul class="mt-5 flex flex-wrap gap-2">
@@ -623,7 +626,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
                 <figure class="absolute inset-0"><img src="/images/pillar-academy.webp" alt="کلاس آموزشی آکادمی" loading="lazy" class="h-full w-full object-cover"></figure>
                 <div class="absolute inset-0" style="background-image:linear-gradient(to top, rgba(16,29,42,.92), rgba(16,29,42,.45), rgba(16,29,42,.1))"></div>
                 <div class="relative flex h-full flex-col justify-end p-7 md:p-10">
-                  <p class="kicker-index">پیلار ۰۲</p>
+                  <p class="kicker-index">بخش ۰۲</p>
                   <h3 class="statement mt-3 max-w-md text-[1.4rem] font-extrabold text-warmwhite md:text-[1.65rem]">آنچه امروز یاد می‌گیرید، فردا در کسب‌وکار به کار می‌برید</h3>
                   <p class="mt-3.5 max-w-lg text-[0.86rem] leading-relaxed text-warmwhite/75">آکادمی چابک‌سازان آرکا با دوره‌های کاربردی، کتابخانه ویدئوهای آموزشی و برنامه‌های فشرده، مهارت‌های مدیریت، فروش و مالی را از دانش به عمل تبدیل می‌کند.</p>
                   <ul class="mt-5 flex flex-wrap gap-2">
@@ -635,7 +638,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
                 <figure class="absolute inset-0"><img src="/images/pillar-coworking.webp" alt="فضای کاری اشتراکی" loading="lazy" class="h-full w-full object-cover"></figure>
                 <div class="absolute inset-0" style="background-image:linear-gradient(to top, rgba(16,29,42,.92), rgba(16,29,42,.45), rgba(16,29,42,.1))"></div>
                 <div class="relative flex h-full flex-col justify-end p-7 md:p-10">
-                  <p class="kicker-index">پیلار ۰۳</p>
+                  <p class="kicker-index">بخش ۰۳</p>
                   <h3 class="statement mt-3 max-w-md text-[1.4rem] font-extrabold text-warmwhite md:text-[1.65rem]">فضایی برای تمرکز، ارتباط و ساختن ایده‌های بزرگ‌تر</h3>
                   <p class="mt-3.5 max-w-lg text-[0.86rem] leading-relaxed text-warmwhite/75">فضای کاری اشتراکی آرکا، محیطی حرفه‌ای برای کار تمام‌وقت، جلسات و رویدادهای آموزشی است؛ جایی که شبکه‌سازی بخشی از فرایند روزمره کاری است.</p>
                   <ul class="mt-5 flex flex-wrap gap-2">
@@ -666,7 +669,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
         <header class="section-head max-w-3xl on-dark ">
     <div class="kicker-row mb-5" data-reveal="up">
       <span class="kicker-rule"></span>
-      <span class="text-[0.78rem] font-bold">پیلار ۰۱ — مشاوره</span>
+      <span class="text-[0.78rem] font-bold">بخش ۰۱ — مشاوره</span>
     </div>
     <h2 class="statement text-display-lg text-warmwhite" data-reveal-lines>ساختار درست، نقطه آغاز رشد</h2>
     
@@ -693,7 +696,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
         <header class="section-head max-w-3xl  ">
     <div class="kicker-row mb-5" data-reveal="up">
       <span class="kicker-rule"></span>
-      <span class="text-[0.78rem] font-bold">پیلار ۰۲ — آکادمی</span>
+      <span class="text-[0.78rem] font-bold">بخش ۰۲ — آکادمی</span>
     </div>
     <h2 class="statement text-display-lg text-ink" data-reveal-lines>آنچه امروز یاد می‌گیرید، فردا در کسب‌وکار به کار می‌برید</h2>
     <p class="lead-text mt-5">آکادمی چابک‌سازان آرکا با دوره‌های کاربردی، کتابخانه ویدئوهای آموزشی و برنامه‌های فشرده، مهارت‌های مدیریت، فروش و مالی را از دانش به عمل تبدیل می‌کند.</p>
@@ -764,7 +767,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
         <header class="section-head max-w-3xl  ">
     <div class="kicker-row mb-5" data-reveal="up">
       <span class="kicker-rule"></span>
-      <span class="text-[0.78rem] font-bold">پیلار ۰۳ — فضای کاری</span>
+      <span class="text-[0.78rem] font-bold">بخش ۰۳ — فضای کاری</span>
     </div>
     <h2 class="statement text-display-lg text-ink" data-reveal-lines>فضایی برای تمرکز، ارتباط و ساختن ایده‌های بزرگ‌تر</h2>
     <p class="lead-text mt-5">فضای کاری اشتراکی آرکا، محیطی حرفه‌ای برای کار تمام‌وقت، جلسات و رویدادهای آموزشی است؛ جایی که شبکه‌سازی بخشی از فرایند روزمره کاری است.</p>
@@ -792,10 +795,10 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
       <header class="section-head max-w-3xl on-dark ">
     <div class="kicker-row mb-5" data-reveal="up">
       <span class="kicker-rule"></span>
-      <span class="text-[0.78rem] font-bold">۰۰۳ — معماری اکوسیستم</span>
+      <span class="text-[0.78rem] font-bold">۰۰۳ — ارتباط خدمات</span>
     </div>
-    <h2 class="statement text-display-lg text-warmwhite" data-reveal-lines>سه پیلار چگونه در کنار هم کار می‌کنند؟</h2>
-    <p class="lead-text mt-5">روی هر پیلار بایستید تا پیوند آن با سایر اجزای اکوسیستم را ببینید. این نقشه، روابط واقعی بین خدمات ما را نشان می‌دهد.</p>
+    <h2 class="statement text-display-lg text-warmwhite" data-reveal-lines>این سه بخش چطور به هم کمک می‌کنند؟</h2>
+    <p class="lead-text mt-5">مشاوره، آموزش و فضای کاری هر کدام کارکرد جداگانه‌ای دارند و در بعضی نیازها مکمل هم می‌شوند. برای دیدن نقش هر بخش، آن را انتخاب کنید.</p>
   </header>
       <div class="mt-14 grid items-center gap-12 lg:grid-cols-12">
         <div class="lg:col-span-7">
@@ -831,7 +834,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
               <span class="px-1 text-[0.72rem] font-extrabold leading-tight md:text-[0.83rem]">فضای کاری</span>
             </button>
           </div>
-          <p class="mt-6 text-center text-[0.74rem] text-warmwhite/45">برای جزئیات روی هر پیلار کلیک کنید</p>
+          <p class="mt-6 text-center text-[0.74rem] text-warmwhite/45">برای دیدن جزئیات، روی هر بخش بزنید.</p>
         </div>
         <div class="lg:col-span-5">
           <div class="card-dark on-dark relative min-h-[17rem] overflow-hidden p-7 md:p-9" data-eco-panel>
@@ -914,10 +917,10 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
       <header class="section-head max-w-3xl  ">
     <div class="kicker-row mb-5" data-reveal="up">
       <span class="kicker-rule"></span>
-      <span class="text-[0.78rem] font-bold">۰۰۵ — فرایند توسعه سازمانی</span>
+      <span class="text-[0.78rem] font-bold">۰۰۵ — فرایند توسعه سازمان</span>
     </div>
-    <h2 class="statement text-display-lg text-ink" data-reveal-lines>مسیر توسعه، گام‌به‌گام طراحی می‌شود</h2>
-    <p class="lead-text mt-5">مدل شش‌گامی پیشنهادی ما برای همراهی با سازمان‌ها؛ از شناخت دقیق وضعیت تا بهبود مستمر.</p>
+    <h2 class="statement text-display-lg text-ink" data-reveal-lines>فرایند توسعه سازمان در ۶ گام</h2>
+    <p class="lead-text mt-5">از شناخت وضعیت و تعیین اولویت‌ها تا اجرای راهکار و سنجش نتیجه.</p>
   </header>
       <div class="mt-14">
         <div class="process-system" id="home-process" data-process data-dark="false">
@@ -940,7 +943,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
           <span class="process-dot relative z-10 grid h-[52px] w-[52px] place-items-center rounded-2xl border transition-all duration-500 ease-out-expo">
             <span class="process-num ltr-num font-mono text-[0.95rem] font-extrabold transition-colors duration-500">02</span>
           </span>
-          <span class="process-label text-[0.83rem] font-extrabold leading-snug transition-colors duration-500">تحلیل</span>
+          <span class="process-label text-[0.83rem] font-extrabold leading-snug transition-colors duration-500">تشخیص</span>
         </button>
       </li>
       <li class="process-step relative" role="presentation">
@@ -948,7 +951,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
           <span class="process-dot relative z-10 grid h-[52px] w-[52px] place-items-center rounded-2xl border transition-all duration-500 ease-out-expo">
             <span class="process-num ltr-num font-mono text-[0.95rem] font-extrabold transition-colors duration-500">03</span>
           </span>
-          <span class="process-label text-[0.83rem] font-extrabold leading-snug transition-colors duration-500">راهکار</span>
+          <span class="process-label text-[0.83rem] font-extrabold leading-snug transition-colors duration-500">اولویت</span>
         </button>
       </li>
       <li class="process-step relative" role="presentation">
@@ -956,7 +959,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
           <span class="process-dot relative z-10 grid h-[52px] w-[52px] place-items-center rounded-2xl border transition-all duration-500 ease-out-expo">
             <span class="process-num ltr-num font-mono text-[0.95rem] font-extrabold transition-colors duration-500">04</span>
           </span>
-          <span class="process-label text-[0.83rem] font-extrabold leading-snug transition-colors duration-500">برنامه</span>
+          <span class="process-label text-[0.83rem] font-extrabold leading-snug transition-colors duration-500">راهکار</span>
         </button>
       </li>
       <li class="process-step relative" role="presentation">
@@ -972,7 +975,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
           <span class="process-dot relative z-10 grid h-[52px] w-[52px] place-items-center rounded-2xl border transition-all duration-500 ease-out-expo">
             <span class="process-num ltr-num font-mono text-[0.95rem] font-extrabold transition-colors duration-500">06</span>
           </span>
-          <span class="process-label text-[0.83rem] font-extrabold leading-snug transition-colors duration-500">بهبود</span>
+          <span class="process-label text-[0.83rem] font-extrabold leading-snug transition-colors duration-500">سنجش</span>
         </button>
       </li>
       </ol>
@@ -984,8 +987,8 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
           <div class="flex items-start justify-between gap-6">
             <div class="max-w-2xl">
               <p class="text-brand">مرحله 01</p>
-              <h3 class="mt-2.5 text-[1.3rem] font-extrabold text-ink">شناخت و ارزیابی</h3>
-              <p class="mt-3.5 text-sm-body leading-loose text-inkmute">گفت‌وگوی عمیق با مدیران و تیم، جمع‌آوری داده‌های کلیدی و درک وضعیت واقعی سازمان — پیش از هر قضاوت.</p>
+              <h3 class="mt-2.5 text-[1.3rem] font-extrabold text-ink">شناخت کسب‌وکار</h3>
+              <p class="mt-3.5 text-sm-body leading-loose text-inkmute">با گفت‌وگو و بررسی اطلاعات پایه، اهداف، شرایط فعلی و چالش‌هایی را که با آن روبه‌رو هستید روشن می‌کنیم.</p>
             </div>
             <span class="index-numeral hidden text-[4.6rem] md:block">01</span>
           </div>
@@ -996,8 +999,8 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
           <div class="flex items-start justify-between gap-6">
             <div class="max-w-2xl">
               <p class="text-brand">مرحله 02</p>
-              <h3 class="mt-2.5 text-[1.3rem] font-extrabold text-ink">تحلیل وضعیت موجود</h3>
-              <p class="mt-3.5 text-sm-body leading-loose text-inkmute">تحلیل ساختار، فرایندها و اعداد؛ یافتن ریشه‌های اصلی چالش‌ها به‌جای نشانه‌روی نشانه‌ها.</p>
+              <h3 class="mt-2.5 text-[1.3rem] font-extrabold text-ink">تشخیص مسئله‌های اصلی</h3>
+              <p class="mt-3.5 text-sm-body leading-loose text-inkmute">ساختار، فرایندها و نتایج را بررسی می‌کنیم تا ریشهٔ مسئله‌ها از نشانه‌های ظاهری جدا شود.</p>
             </div>
             <span class="index-numeral hidden text-[4.6rem] md:block">02</span>
           </div>
@@ -1008,8 +1011,8 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
           <div class="flex items-start justify-between gap-6">
             <div class="max-w-2xl">
               <p class="text-brand">مرحله 03</p>
-              <h3 class="mt-2.5 text-[1.3rem] font-extrabold text-ink">تدوین راهکار</h3>
-              <p class="mt-3.5 text-sm-body leading-loose text-inkmute">طراحی راهکارهای عملی و اجراپذیر متناسب با واقعیت سازمان؛ ساده اما ساختاریافته.</p>
+              <h3 class="mt-2.5 text-[1.3rem] font-extrabold text-ink">تعیین هدف و اولویت‌ها</h3>
+              <p class="mt-3.5 text-sm-body leading-loose text-inkmute">با توافق بر نتیجهٔ مورد انتظار، مهم‌ترین اقدام‌ها را مشخص می‌کنیم تا منابع صرف اولویت‌های واقعی شوند.</p>
             </div>
             <span class="index-numeral hidden text-[4.6rem] md:block">03</span>
           </div>
@@ -1020,8 +1023,8 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
           <div class="flex items-start justify-between gap-6">
             <div class="max-w-2xl">
               <p class="text-brand">مرحله 04</p>
-              <h3 class="mt-2.5 text-[1.3rem] font-extrabold text-ink">طراحی ساختار و برنامه اجرا</h3>
-              <p class="mt-3.5 text-sm-body leading-loose text-inkmute">تبدیل راهکار به برنامهٔ گام‌به‌گام با مسئول، زمان و شاخص روشن برای هر اقدام.</p>
+              <h3 class="mt-2.5 text-[1.3rem] font-extrabold text-ink">طراحی راهکار اجرایی</h3>
+              <p class="mt-3.5 text-sm-body leading-loose text-inkmute">راهکاری متناسب با شرایط سازمان طراحی می‌کنیم و اقدام‌ها، مسئولیت‌ها و معیارهای سنجش را روشن می‌سازیم.</p>
             </div>
             <span class="index-numeral hidden text-[4.6rem] md:block">04</span>
           </div>
@@ -1032,8 +1035,8 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
           <div class="flex items-start justify-between gap-6">
             <div class="max-w-2xl">
               <p class="text-brand">مرحله 05</p>
-              <h3 class="mt-2.5 text-[1.3rem] font-extrabold text-ink">پیاده‌سازی</h3>
-              <p class="mt-3.5 text-sm-body leading-loose text-inkmute">استقرار تغییرات در قالب همراهی اجرایی؛ آموزش تیم، اصلاح مسیر و ماندن کنار شما تا نتیجه.</p>
+              <h3 class="mt-2.5 text-[1.3rem] font-extrabold text-ink">اجرا و همراهی با تیم</h3>
+              <p class="mt-3.5 text-sm-body leading-loose text-inkmute">اقدام‌های توافق‌شده را با مشارکت تیم پیش می‌بریم، تجربهٔ اجرا را بررسی می‌کنیم و در صورت نیاز مسیر را اصلاح می‌کنیم.</p>
             </div>
             <span class="index-numeral hidden text-[4.6rem] md:block">05</span>
           </div>
@@ -1044,8 +1047,8 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
           <div class="flex items-start justify-between gap-6">
             <div class="max-w-2xl">
               <p class="text-brand">مرحله 06</p>
-              <h3 class="mt-2.5 text-[1.3rem] font-extrabold text-ink">ارزیابی و بهبود</h3>
-              <p class="mt-3.5 text-sm-body leading-loose text-inkmute">سنجش نتایج با شاخص‌های تعریف‌شده و بهبود مستمر سیستم؛ چون رشد، مقصد نیست، عادت است.</p>
+              <h3 class="mt-2.5 text-[1.3rem] font-extrabold text-ink">سنجش نتیجه و اصلاح</h3>
+              <p class="mt-3.5 text-sm-body leading-loose text-inkmute">نتیجه‌ها را با معیارهای توافق‌شده می‌سنجیم و بر پایهٔ آنچه آموخته‌ایم، اقدام‌های بعدی را اصلاح می‌کنیم.</p>
             </div>
             <span class="index-numeral hidden text-[4.6rem] md:block">06</span>
           </div>
@@ -1058,7 +1061,7 @@ html.csa-cover #transition-curtain .tc-strip{transform:scaleY(1)}
     </div>
   </div>
       </div>
-      <p class="mt-6 flex items-center gap-2 text-[0.74rem] text-inkfaint"><svg class="ui-icon text-brand" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 13.8 9l5.7 1.8-5.7 1.8L12 18.5l-1.8-5.9L4.5 10.8 10.2 9z"/></svg>این مدل، چارچوب نمایشی برای معرفی رویکرد است و در هر همکاری متناسب با وضعیت شما بازطراحی می‌شود.</p>
+      <p class="mt-6 flex items-center gap-2 text-[0.74rem] text-inkfaint"><svg class="ui-icon text-brand" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 13.8 9l5.7 1.8-5.7 1.8L12 18.5l-1.8-5.9L4.5 10.8 10.2 9z"/></svg>این گام‌ها چارچوبی کلی‌اند؛ ترتیب و جزئیات همکاری بر اساس نیاز هر سازمان تنظیم می‌شود.</p>
     </div>
   </section>
 
